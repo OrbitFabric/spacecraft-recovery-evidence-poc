@@ -23,7 +23,7 @@ C+ is a constrained host-SIL demonstration of the *need for further observations
 
 ## Reproducible review inputs
 
-See [`experiments/g1/README.md`](../../experiments/g1/README.md) for precise pins, original fixtures, validator, live C+ runner, offline unit tests and the local replay command. No upstream dependency is vendored. The local C+ output **passed on the user workstation on 2026-11-26**, with the independent review still pending. Full live-run JSON outputs remain on that workstation and are not represented as attached producer-authenticated evidence in this repository bundle.
+See [historical G1 reproduction guide](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/README.md) for precise pins, original fixtures, validator, live C+ runner, offline unit tests and the local replay command. No upstream dependency is vendored. The local C+ output **passed on the user workstation on 2026-11-26**, with the independent review still pending. Full November 26 live-run JSON outputs remain on that workstation and are not represented as attached producer-authenticated evidence in this repository bundle.
 
 ## Questions for Gonçalo / joint G1 review
 

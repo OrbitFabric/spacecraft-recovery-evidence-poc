@@ -48,9 +48,9 @@ Malformed or unverifiable evidence must be **rejected at the input-validation bo
 | **PoC-local evaluator and reader** | Evidence admission, bounded thermal assessment, further-observation request, orchestration and supplemental checks |
 | **OrbitFabric Core and adapter** | Core-owned mission semantics and explicit read-only bindings to existing native SRDB definitions; no recovery-policy ownership |
 
-The precise interface between these roles is **to be jointly designed**, not imposed on either upstream project. This PoC does not assume that all proposed recovery semantics or evidence exporters already exist in OrbitFabric or openSVF.
+The consolidated experiment implements this separation through explicit integration and observation interfaces. A shared Evidence Bundle and the recovery-assessment contract remain subject to joint review. This PoC does not assume that all proposed recovery semantics or evidence exporters already exist in OrbitFabric or openSVF.
 
-## G0: initial findings and current qualified baseline
+## G0: historical source-feasibility baseline
 
 The [original concept and experimental-design drafts](docs/proposals/README.md) recorded a genuine source-audit blocker: openOBSW had no simulator-driven S12-monitorable temperature that could clear while SAFE, and several observation/time semantics were not yet aligned.
 
@@ -87,7 +87,7 @@ The [consolidated review evidence](experiments/g1/evidence/g1-cplus-ad7a0ff089f4
 
 The [November 26 handoff](docs/experiments/g1-engineering-handoff-20261126.md), [baseline transition](docs/gates/g0-to-g1-baseline-transition-20261126.md) and [historical transcript](docs/experiments/g1-local-replay-observation-log-20261126.md) preserve the earlier PoC-local run. Its 10-15 s second window and passive request are not the consolidated December 3 experiment. The [G1 review PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6) and issues #2-#4 remain open.
 
-## Proposed gate plan
+## Original proposed gate plan
 
 | Gate | Purpose | Exit evidence |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ The [November 26 handoff](docs/experiments/g1-engineering-handoff-20261126.md), 
 | **G4 · Independent review** | Challenge claims, omissions, malformed input, and reproduction steps | Reviewed negative tests and evidence |
 | **G5 · Engineering Story** | Explain the question, investigation, surprises, limits, and results | Mutually reviewed public narrative |
 
-Gate completion is evidence-based. An identified blocker can be a valid G0 finding; it is **not** proof that the later experiments work.
+This is the original investigation plan, not a current completion register. G0 is closed; G1 remains under review. Gate completion is evidence-based. An identified blocker can be a valid G0 finding; it is **not** proof that the later experiments work.
 
 ## Current working threads
 

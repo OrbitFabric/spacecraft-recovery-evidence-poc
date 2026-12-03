@@ -4,7 +4,7 @@
 
 **Version:** D0.1, 2026-11-26  
 **Status:** local technical execution PASS; **G0 source feasibility closed; independent G1 review and evidence-contract approval pending**.  
-**Publication:** G1 draft-review branch candidate; source and original A/B/C fixtures only. Full C+ runtime JSON remains on the execution workstation.  
+**Publication at the November 26 checkpoint:** source and original A/B/C fixtures only. The original November 26 C+ runtime JSON remains on the execution workstation.  
 **Scope:** joint OrbitFabric × openOBSW/openSVF Proof of Concept; host-SIL, synthetic thermal case.  
 
 ## 1. Executive conclusion
@@ -72,11 +72,11 @@ Commit-ready candidate subtree:
 - `experiments/g1/g1_cplus.py`: continuous-process two-window runner and observation request.
 - `experiments/g1/test_g1_cplus.py`: six negative/regression tests.
 - `experiments/g1/fixtures/`: original A/B/C parsed-TM fixtures and hashes, frozen A/B/C verdicts.
-- `experiments/g1/README.md`: pins, expected semantics, reproduction commands.
+- [Historical G1 guide](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/README.md): original pins, expected semantics and reproduction commands.
 - `docs/experiments/g1-safe-evidence.md`: story-oriented explanation and questions for joint review.
 - `docs/experiments/g1-engineering-handoff-20261126.md`: **this dossier**.
 
-All external source checkouts and simulator binaries remain upstream: no vendor source or executable is added. Re-run the commands in [`experiments/g1/README.md`](../../experiments/g1/README.md) using the stated commits. The released OrbitFabric openOBSW/openSVF adapter is **not** claimed to support generic thermal scenario projection or recovery judgments. Source tests should be reviewed as PoC-scoped reuse of upstream test fixtures, not a stable upstream API.
+All external source checkouts and simulator binaries remain upstream: no vendor source or executable is added. Re-run the commands in [historical G1 reproduction guide](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/README.md) using the stated commits. The released OrbitFabric openOBSW/openSVF adapter is **not** claimed to support generic thermal scenario projection or recovery judgments. Source tests should be reviewed as PoC-scoped reuse of upstream test fixtures, not a stable upstream API.
 
 User-workstation local evidence files (**not committed** to this PR):
 
