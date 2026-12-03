@@ -1,0 +1,152 @@
+{
+  "bindings": [
+    {
+      "binding_id": "event.safe_entry",
+      "disposition": "reuse_existing_read_only",
+      "observation": {
+        "event_aux_types": [],
+        "event_id": 2,
+        "safe_trigger": false,
+        "service": 5,
+        "severity": "HIGH",
+        "subservice": 4
+      },
+      "source": {
+        "domain": "events",
+        "id": "obc.safe_entry"
+      },
+      "target": {
+        "domain": "event",
+        "id": 2,
+        "name": "safe_mode_entry"
+      }
+    },
+    {
+      "binding_id": "event.thermal_limit",
+      "disposition": "reuse_existing_read_only",
+      "observation": {
+        "event_aux_types": [
+          "float32"
+        ],
+        "event_id": 81,
+        "safe_trigger": true,
+        "service": 5,
+        "severity": "HIGH",
+        "subservice": 4
+      },
+      "source": {
+        "domain": "events",
+        "id": "obc.thermal_hard_limit"
+      },
+      "target": {
+        "domain": "event",
+        "id": 81,
+        "name": "temperature_hard_limit"
+      }
+    },
+    {
+      "binding_id": "tm.mode",
+      "disposition": "reuse_existing_read_only",
+      "observation": {
+        "app_data_value_offset": 1,
+        "byte_order": "big",
+        "core_enum_to_native": {
+          "NOMINAL": 2,
+          "SAFE": 1
+        },
+        "hk_sid": 3,
+        "raw_type": "uint8",
+        "service": 3,
+        "subservice": 25,
+        "width_bytes": 1
+      },
+      "source": {
+        "domain": "telemetry",
+        "id": "obc.mode"
+      },
+      "target": {
+        "domain": "parameter",
+        "hk_sid": 3,
+        "id": 16385,
+        "name": "obc_mode"
+      }
+    },
+    {
+      "binding_id": "tm.temperature",
+      "disposition": "reuse_existing_read_only",
+      "observation": {
+        "app_data_value_offset": 1,
+        "byte_order": "big",
+        "fault_check": {
+          "emits_event": "obc.thermal_hard_limit",
+          "id": "obc.thermal_high_fault",
+          "operator": ">"
+        },
+        "hk_sid": 1,
+        "limit_binding": {
+          "core_key": "critical_high",
+          "native_engineering": 85.0,
+          "native_key": "hard_high",
+          "raw": 1250.0
+        },
+        "native_engineering_offset": -40.0,
+        "native_engineering_slope": 0.1,
+        "native_engineering_unit": "degC",
+        "raw_type": "int16",
+        "service": 3,
+        "source_unit": "raw_count",
+        "subservice": 25,
+        "width_bytes": 2
+      },
+      "source": {
+        "domain": "telemetry",
+        "id": "obc.temperature_raw"
+      },
+      "target": {
+        "domain": "parameter",
+        "hk_sid": 1,
+        "id": 1,
+        "name": "obc_temperature"
+      }
+    }
+  ],
+  "kind": "orbitfabric.openobsw_opensvf.existing_target_binding",
+  "mission": {
+    "id": "safe_thermal_evidence_demo",
+    "model_version": "0.1.0"
+  },
+  "no_new_allocations": true,
+  "profile": {
+    "id": "g1-safe-evidence-existing-targets",
+    "version": "0.2.0"
+  },
+  "result": "existing_native_targets_resolved",
+  "scope": {
+    "native_owner": "openobsw/native SRDB; openSVF owns simulation and PUS acquisition",
+    "non_claims": [
+      "not additive SRDB contribution",
+      "not spacecraft recovery authorization",
+      "not original wire telemetry custody",
+      "not openSVF native campaign verification"
+    ],
+    "semantic_authority": "Core input set plus explicit reviewer-authored profile",
+    "target_operation": "read_only_existing_targets"
+  },
+  "sources": {
+    "adapter_candidate_version": "0.1.2",
+    "adapter_operation_sha256": "b91761a19879b80f41d6b031ed837ec2d7af94b4eeb950e4b0576cbb379d8ef5",
+    "adapter_resolver_sha256": "e71a72285e8db0dbe8b6e5d41283137c8db086caf028572a8fa0b005158552cd",
+    "core_input_set_sha256": "578f6f8a0d390ac77d4d318ebc8343dab2487d565dde15af1ed395fcc7a5439b",
+    "core_manifest_sha256": "8446cf0c11e858e1ca993bce0ac087f4deaacf244cbec16a15643ea7fc77269e",
+    "native_yaml_sha256": {
+      "events": "8ccfcc69a1cec3ceb3c933c2e8942e5bee09e91e245ffc02d58c81fc8f0ac6fd",
+      "hk_sets": "de630e4bd908018f5b18d52888f97f7cf03b1508d6d0dae80088a0b8ec565dc5",
+      "parameters": "6cad7da2748e5bcbf755d1123c476f73187e54c73bec24d7995850c61b00de68"
+    },
+    "openobsw_commit": "a4c56715cbf57e34d7812b71a4d5f32cf9285b18",
+    "opensvf_commit": "9bf3f3a29696f695a6406080ad4436cb4a5154fc",
+    "profile_schema_sha256": "723d55b2cf82137c2fb1a172aa71418b5149e2a0e8435e2c797d7e4096467ba8",
+    "profile_sha256": "1c7aadd61f04dd0dbab0f56f4c9fb85bf020362ede6c0dbcd20e548c565e2c42"
+  },
+  "version": "r1.08-candidate"
+}
