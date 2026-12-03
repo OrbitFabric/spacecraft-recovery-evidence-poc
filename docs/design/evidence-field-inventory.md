@@ -1,4 +1,4 @@
-# G1 — Evidence field inventory (source-backed candidate v0.1)
+# G1: Evidence field inventory (source-backed candidate v0.1)
 
 **Status:** PROPOSAL / source inspection only; **not** an approved schema, runtime capture qualification, or Recovery Assessment Contract  
 **Date:** 2026-11-20  

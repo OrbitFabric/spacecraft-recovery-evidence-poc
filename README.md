@@ -8,6 +8,9 @@ This is an open, collaborative investigation involving [OrbitFabric](https://git
 
 > **Status (2026-11-20):** openOBSW **v0.19** and openSVF **034945e** now implement and upstream-test the thermal fault/clearance path in host SIL. The G0 baseline is reconciled for joint review and **G1 evidence-contract work can proceed**. The PoC has **not** yet produced an independent A/B/C assessment or a qualified Evidence Bundle. See the [G0 review note](docs/gates/g0-source-baseline-20261120.md) and [G1 field inventory](docs/design/evidence-field-inventory.md).
 
+
+For the later consolidated G1 host-SIL review candidate, see [PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6) and its [Reference Project guide](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/feature/g1-thermal-evidence-cplus-review/experiments/g1/README.md). G1 remains under independent and joint review; this main branch retains the accepted G0 source-feasibility baseline.
+
 ## The question
 
 A spacecraft enters SAFE after an anomaly. Later, the triggering condition appears to have cleared.
@@ -57,7 +60,7 @@ Since that review, upstream changes have materially advanced the executable base
 
 - **openOBSW v0.19** ([release](https://github.com/lipofefeyt/openobsw/releases/tag/v0.19), commit `c9fdc5d`) adds the **v4 thermal sensor frame**, simulator mode-entry events, TM OBT timestamps, temperature/S12 event encoding corrections, and STM32H7 S12-to-SAFE coupling. The STM32H7 coupling has Renode evidence, **not hardware qualification**.
 - **openSVF** ([PR #198](https://github.com/lipofefeyt/opensvf/pull/198), commit `034945e`) pins v0.19, provides the F1 OBC thermal input model with fault injection and explicit clearance, decodes HK set 1 by SRDB, and includes source-backed upstream **A-like and B-like L3 integration tests**. Upstream openSVF CI passed at that commit.
-- **Scope changed:** across the v0.19 PR train, **#124–#126 and #128–#130 touched `src/`; only #127 did not**. The thermal input is **consumed only in the host simulator**, while FreeRTOS S12/SAFE coupling was demonstrated under Renode with a different parameter and not on hardware. See the [per-PR scope reconciliation](docs/gates/g0-source-baseline-20261120.md#4-scope-change-disclosure).
+- **Scope changed:** across the v0.19 PR train, **#124-#126 and #128-#130 touched `src/`; only #127 did not**. The thermal input is **consumed only in the host simulator**, while FreeRTOS S12/SAFE coupling was demonstrated under Renode with a different parameter and not on hardware. See the [per-PR scope reconciliation](docs/gates/g0-source-baseline-20261120.md#4-scope-change-disclosure).
 - **Residual caveat:** openOBSW's v0.19 release CI had 10 passed jobs and one ZynqMP bare-metal job failure at **toolchain installation**. This is not an all-green qualification, but it does not block host-SIL G1 design.
 - **Critical boundary:** the executed upstream tests are **not** OrbitFabric recovery verdicts, continuous TM evidence custody, or a PoC outcome C. Keeping SAFE after the fault clears is behavior under observation, not an autonomous return to operations.
 

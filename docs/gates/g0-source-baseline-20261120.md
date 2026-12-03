@@ -1,4 +1,4 @@
-# G0 baseline reconciliation — openOBSW v0.19 / openSVF 034945e
+# G0 baseline reconciliation: openOBSW v0.19 / openSVF 034945e
 
 **Date:** 2026-11-20  
 **Status:** Review candidate, **not** a unilateral gate closure  
