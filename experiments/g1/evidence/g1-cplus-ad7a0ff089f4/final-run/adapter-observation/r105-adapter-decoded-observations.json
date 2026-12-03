@@ -1,0 +1,1018 @@
+{
+  "adapter_artifact_sha256": "43496cc938be5bf1f344b225259f254d07d1b6084d1b46cec7bc254ae56e63a0",
+  "adapter_integration_result_sha256": "bbb137fc2c0be6cfadf528d830dd599594efa56d4e41dea3d788151f02065e6c",
+  "adapter_operation": "existing_target_bindings",
+  "assertions": {
+    "actual_adapter_event_ids_used_to_decode": true,
+    "actual_adapter_mode_map_used_to_decode": true,
+    "actual_adapter_offsets_used_to_decode": true,
+    "frozen_v0.4_verdicts_unchanged": true,
+    "no_native_SRDB_allocations": true
+  },
+  "bindings_used": [
+    {
+      "observation": {
+        "event_aux_types": [],
+        "event_id": 2,
+        "safe_trigger": false,
+        "service": 5,
+        "severity": "HIGH",
+        "subservice": 4
+      },
+      "source": {
+        "domain": "events",
+        "id": "obc.safe_entry"
+      },
+      "target": {
+        "domain": "event",
+        "id": 2,
+        "name": "safe_mode_entry"
+      }
+    },
+    {
+      "observation": {
+        "event_aux_types": [
+          "float32"
+        ],
+        "event_id": 81,
+        "safe_trigger": true,
+        "service": 5,
+        "severity": "HIGH",
+        "subservice": 4
+      },
+      "source": {
+        "domain": "events",
+        "id": "obc.thermal_hard_limit"
+      },
+      "target": {
+        "domain": "event",
+        "id": 81,
+        "name": "temperature_hard_limit"
+      }
+    },
+    {
+      "observation": {
+        "app_data_value_offset": 1,
+        "byte_order": "big",
+        "core_enum_to_native": {
+          "NOMINAL": 2,
+          "SAFE": 1
+        },
+        "hk_sid": 3,
+        "raw_type": "uint8",
+        "service": 3,
+        "subservice": 25,
+        "width_bytes": 1
+      },
+      "source": {
+        "domain": "telemetry",
+        "id": "obc.mode"
+      },
+      "target": {
+        "domain": "parameter",
+        "hk_sid": 3,
+        "id": 16385,
+        "name": "obc_mode"
+      }
+    },
+    {
+      "observation": {
+        "app_data_value_offset": 1,
+        "byte_order": "big",
+        "fault_check": {
+          "emits_event": "obc.thermal_hard_limit",
+          "id": "obc.thermal_high_fault",
+          "operator": ">"
+        },
+        "hk_sid": 1,
+        "limit_binding": {
+          "core_key": "critical_high",
+          "native_engineering": 85.0,
+          "native_key": "hard_high",
+          "raw": 1250.0
+        },
+        "native_engineering_offset": -40.0,
+        "native_engineering_slope": 0.1,
+        "native_engineering_unit": "degC",
+        "raw_type": "int16",
+        "service": 3,
+        "source_unit": "raw_count",
+        "subservice": 25,
+        "width_bytes": 2
+      },
+      "source": {
+        "domain": "telemetry",
+        "id": "obc.temperature_raw"
+      },
+      "target": {
+        "domain": "parameter",
+        "hk_sid": 1,
+        "id": 1,
+        "name": "obc_temperature"
+      }
+    }
+  ],
+  "core_input_set_sha256": "578f6f8a0d390ac77d4d318ebc8343dab2487d565dde15af1ed395fcc7a5439b",
+  "g1_assessments_sha256": "f6b90da257b4514cfa3e6d9c51c75b4257f55bf876893178986d658f335d6468",
+  "g1_capture_sha256": "7993e97759f8e6261eb93bae40e9b2572786d8926411078c992f6e5d9f7ba36f",
+  "kind": "orbitfabric.poc.adapter_driven_parsed_tm_observation",
+  "non_claims": [
+    "not original wire TM custody",
+    "not authenticated producer evidence",
+    "not adapter-driven spacecraft commands or SIL campaign",
+    "not an independent recovery policy",
+    "not full spacecraft readiness or SAFE-exit authority"
+  ],
+  "result": "decoded_and_reconciled_with_frozen_v0.4",
+  "run_id": "g1-cplus-ad7a0ff089f4",
+  "source_revisions": {
+    "openobsw": "a4c56715cbf57e34d7812b71a4d5f32cf9285b18",
+    "opensvf": "9bf3f3a29696f695a6406080ad4436cb4a5154fc"
+  },
+  "version": "r1.05a-candidate",
+  "windows": [
+    {
+      "decoded_records": [
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 7,
+          "phase": "nominal_setup",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 0.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "NOMINAL",
+          "native_code": 2,
+          "packet_index": 8,
+          "phase": "nominal_setup",
+          "representation": "enum",
+          "sim_time_s": 0.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 15,
+          "phase": "monitor_configuration",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 1.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "NOMINAL",
+          "native_code": 2,
+          "packet_index": 16,
+          "phase": "monitor_configuration",
+          "representation": "enum",
+          "sim_time_s": 1.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 21,
+          "phase": "monitor_configuration",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 2.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "NOMINAL",
+          "native_code": 2,
+          "packet_index": 22,
+          "phase": "monitor_configuration",
+          "representation": "enum",
+          "sim_time_s": 2.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "aux_values": [
+            1300.0
+          ],
+          "binding_id": "event.thermal_limit",
+          "event_id": 81,
+          "packet_index": 27,
+          "phase": "fault_activation",
+          "representation": "event",
+          "severity": "HIGH",
+          "sim_time_s": 3.5,
+          "source": {
+            "domain": "events",
+            "id": "obc.thermal_hard_limit"
+          },
+          "target": {
+            "domain": "event",
+            "id": 81,
+            "name": "temperature_hard_limit"
+          }
+        },
+        {
+          "aux_values": [],
+          "binding_id": "event.safe_entry",
+          "event_id": 2,
+          "packet_index": 28,
+          "phase": "fault_activation",
+          "representation": "event",
+          "severity": "HIGH",
+          "sim_time_s": 3.5,
+          "source": {
+            "domain": "events",
+            "id": "obc.safe_entry"
+          },
+          "target": {
+            "domain": "event",
+            "id": 2,
+            "name": "safe_mode_entry"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 90.0,
+          "packet_index": 29,
+          "phase": "fault_activation",
+          "raw_value": 1300,
+          "representation": "scalar",
+          "sim_time_s": 3.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 30,
+          "phase": "fault_activation",
+          "representation": "enum",
+          "sim_time_s": 3.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 90.0,
+          "packet_index": 35,
+          "phase": "fault_activation",
+          "raw_value": 1300,
+          "representation": "scalar",
+          "sim_time_s": 4.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 36,
+          "phase": "fault_activation",
+          "representation": "enum",
+          "sim_time_s": 4.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 41,
+          "phase": "post_fault_observation",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 5.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 43,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 5.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 48,
+          "phase": "post_fault_observation",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 6.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 49,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 6.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 55,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 7.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 61,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 8.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 67,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 9.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        }
+      ],
+      "post_fault_core_mode_labels": [
+        "SAFE",
+        "SAFE",
+        "SAFE",
+        "SAFE",
+        "SAFE"
+      ],
+      "post_fault_native_mode_codes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "post_fault_temperature_engineering": [
+        25.0,
+        25.0
+      ],
+      "post_fault_temperature_raw": [
+        650,
+        650
+      ],
+      "safe_entry_event_count": 1,
+      "thermal_event_count": 1,
+      "verdict_from_frozen_evaluator": "INDETERMINATE",
+      "window": "first"
+    },
+    {
+      "decoded_records": [
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 7,
+          "phase": "nominal_setup",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 0.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "NOMINAL",
+          "native_code": 2,
+          "packet_index": 8,
+          "phase": "nominal_setup",
+          "representation": "enum",
+          "sim_time_s": 0.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 15,
+          "phase": "monitor_configuration",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 1.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "NOMINAL",
+          "native_code": 2,
+          "packet_index": 16,
+          "phase": "monitor_configuration",
+          "representation": "enum",
+          "sim_time_s": 1.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 21,
+          "phase": "monitor_configuration",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 2.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "NOMINAL",
+          "native_code": 2,
+          "packet_index": 22,
+          "phase": "monitor_configuration",
+          "representation": "enum",
+          "sim_time_s": 2.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "aux_values": [
+            1300.0
+          ],
+          "binding_id": "event.thermal_limit",
+          "event_id": 81,
+          "packet_index": 27,
+          "phase": "fault_activation",
+          "representation": "event",
+          "severity": "HIGH",
+          "sim_time_s": 3.5,
+          "source": {
+            "domain": "events",
+            "id": "obc.thermal_hard_limit"
+          },
+          "target": {
+            "domain": "event",
+            "id": 81,
+            "name": "temperature_hard_limit"
+          }
+        },
+        {
+          "aux_values": [],
+          "binding_id": "event.safe_entry",
+          "event_id": 2,
+          "packet_index": 28,
+          "phase": "fault_activation",
+          "representation": "event",
+          "severity": "HIGH",
+          "sim_time_s": 3.5,
+          "source": {
+            "domain": "events",
+            "id": "obc.safe_entry"
+          },
+          "target": {
+            "domain": "event",
+            "id": 2,
+            "name": "safe_mode_entry"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 90.0,
+          "packet_index": 29,
+          "phase": "fault_activation",
+          "raw_value": 1300,
+          "representation": "scalar",
+          "sim_time_s": 3.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 30,
+          "phase": "fault_activation",
+          "representation": "enum",
+          "sim_time_s": 3.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 90.0,
+          "packet_index": 35,
+          "phase": "fault_activation",
+          "raw_value": 1300,
+          "representation": "scalar",
+          "sim_time_s": 4.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 36,
+          "phase": "fault_activation",
+          "representation": "enum",
+          "sim_time_s": 4.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 81,
+          "phase": "post_fault_observation",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 11.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 83,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 11.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 88,
+          "phase": "post_fault_observation",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 12.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 89,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 12.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 94,
+          "phase": "post_fault_observation",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 13.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 95,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 13.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 100,
+          "phase": "post_fault_observation",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 14.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 101,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 14.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        },
+        {
+          "binding_id": "tm.temperature",
+          "native_engineering_unit": "degC",
+          "native_engineering_value": 25.0,
+          "packet_index": 106,
+          "phase": "post_fault_observation",
+          "raw_value": 650,
+          "representation": "scalar",
+          "sim_time_s": 15.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.temperature_raw"
+          },
+          "source_unit": "raw_count",
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 1,
+            "id": 1,
+            "name": "obc_temperature"
+          }
+        },
+        {
+          "binding_id": "tm.mode",
+          "core_label": "SAFE",
+          "native_code": 1,
+          "packet_index": 107,
+          "phase": "post_fault_observation",
+          "representation": "enum",
+          "sim_time_s": 15.9,
+          "source": {
+            "domain": "telemetry",
+            "id": "obc.mode"
+          },
+          "target": {
+            "domain": "parameter",
+            "hk_sid": 3,
+            "id": 16385,
+            "name": "obc_mode"
+          }
+        }
+      ],
+      "post_fault_core_mode_labels": [
+        "SAFE",
+        "SAFE",
+        "SAFE",
+        "SAFE",
+        "SAFE"
+      ],
+      "post_fault_native_mode_codes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "post_fault_temperature_engineering": [
+        25.0,
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ],
+      "post_fault_temperature_raw": [
+        650,
+        650,
+        650,
+        650,
+        650
+      ],
+      "safe_entry_event_count": 1,
+      "thermal_event_count": 1,
+      "verdict_from_frozen_evaluator": "ADMISSIBLE",
+      "window": "second"
+    }
+  ]
+}

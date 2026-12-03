@@ -1,10 +1,10 @@
 # G1 consolidated adapter-bound PoC candidate
 
-Status: offline candidate, 2026-12-03. Local WSL preparation and host-SIL execution of the enhanced C+ are pending. Independent review, publication and joint G1 approval remain pending. This is not a new adapter release or product qualification.
+Status: local WSL preparation and enhanced C+ host-SIL execution PASS, 2026-12-03 (`g1-cplus-ad7a0ff089f4`). Independent review, publication and joint G1 approval remain pending. This is not a new adapter release or product qualification.
 
 ## Operational path
 
-Use `reproduce.sh` here. The original G1 runner, fixtures and frozen evaluator in the parent directory remain historical evidence and regression inputs. Do not use the historical PoC-local binding as a second operational integration. The production adapter wheel is acquired from the exact published Catalog entry, never rebuilt.
+From the repository root, use `./experiments/g1/run.sh` for the user-facing console; `--verbose` shows detailed logs. The recorded local run used the underlying `reproduce.sh` path; the console replay was verified separately. For the lower-level engineering path, use `reproduce.sh` here. The original G1 runner, fixtures and frozen evaluator in the parent directory remain historical evidence and regression inputs. Do not use the historical PoC-local binding as a second operational integration. The production adapter wheel is acquired from the exact published Catalog entry, never rebuilt.
 
 - Core 1.4.0 at `8037759580f251714b3d0ddd9b5ed7058e161d3c` and GitHub Release Source at `d3756262f9bc2f22bde789a8c06db8944b6dc120` resolve the exact Catalog entry at commit `40fd0ada2019d5eb4a23985b2264708ec676ae91`.
 - The acquired descriptor and wheel are independently compared to the known public release SHA-256 values. Metadata may use a GitHub token; public assets are fetched anonymously. The acquisition receipt is retained.
@@ -36,4 +36,4 @@ The supplemental controls are PoC-side admission checks, not a rewritten evaluat
 
 `G1_WORK_ROOT` preserves the Catalog acquisition receipt, official wheel and descriptor, install record, native build record, guard receipt and exact binding/result. The new `final-run/` contains the full parsed capture, two projections, frozen assessments and supplemental checks, the run report and checksum manifest. The downstream reader independently rechecks source-view membership, the adapter-bound decoded observations, S3, S1/S20 correlation, continuous S5 and post-clear stimulus writes.
 
-Historical C+ captures from 2026-11-30 remain sealed in the previously retained evidence archive. They are not relabeled as a run of v0.1.2. Select and review a public evidence subset separately, including any local-path redactions and derived digests. Nothing in this candidate declares joint acceptance or publishes a new release.
+Historical C+ captures from 2026-11-30 remain sealed in the previously retained evidence archive. They are not relabeled as a run of v0.1.2. The [review evidence subset](../evidence/g1-cplus-ad7a0ff089f4/README.md) retains the original path-free artifacts and separately identifies the receipt excerpts. It is not a runnable replay directory. Nothing in this candidate declares joint acceptance or publishes a new release.

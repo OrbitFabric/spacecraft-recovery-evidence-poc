@@ -1,0 +1,234 @@
+{
+  "adapter": {
+    "id": "orbitfabric-openobsw-opensvf",
+    "version": "0.1.2"
+  },
+  "artifacts": [
+    {
+      "derived_from_mappings": [
+        "mapping.event.safe_entry",
+        "mapping.event.thermal_limit",
+        "mapping.tm.mode",
+        "mapping.tm.temperature"
+      ],
+      "id": "binding.existing_native_targets",
+      "kind": "orbitfabric.openobsw_opensvf.existing_target_binding",
+      "media_type": "application/json",
+      "path": "existing_target_bindings.json",
+      "reason": null,
+      "requirement": "required",
+      "retained_partial": false,
+      "sha256": "43496cc938be5bf1f344b225259f254d07d1b6084d1b46cec7bc254ae56e63a0",
+      "status": "generated"
+    }
+  ],
+  "capabilities": [
+    "profile_validation",
+    "projection",
+    "artifact_generation",
+    "traceability"
+  ],
+  "coverage": {
+    "reason": null,
+    "records": [
+      {
+        "diagnostics": [],
+        "mappings": [
+          "mapping.event.safe_entry"
+        ],
+        "profile_bindings": [
+          "event.safe_entry"
+        ],
+        "reason": null,
+        "source": {
+          "domain": "events",
+          "id": "obc.safe_entry"
+        },
+        "state": "reused_existing_read_only"
+      },
+      {
+        "diagnostics": [],
+        "mappings": [
+          "mapping.event.thermal_limit"
+        ],
+        "profile_bindings": [
+          "event.thermal_limit"
+        ],
+        "reason": null,
+        "source": {
+          "domain": "events",
+          "id": "obc.thermal_hard_limit"
+        },
+        "state": "reused_existing_read_only"
+      },
+      {
+        "diagnostics": [],
+        "mappings": [
+          "mapping.tm.mode"
+        ],
+        "profile_bindings": [
+          "tm.mode"
+        ],
+        "reason": null,
+        "source": {
+          "domain": "telemetry",
+          "id": "obc.mode"
+        },
+        "state": "reused_existing_read_only"
+      },
+      {
+        "diagnostics": [],
+        "mappings": [
+          "mapping.tm.temperature"
+        ],
+        "profile_bindings": [
+          "tm.temperature"
+        ],
+        "reason": null,
+        "source": {
+          "domain": "telemetry",
+          "id": "obc.temperature_raw"
+        },
+        "state": "reused_existing_read_only"
+      }
+    ],
+    "scope": {
+      "domains": [
+        "events",
+        "telemetry"
+      ]
+    },
+    "status": "complete",
+    "summary": {
+      "reuse_existing_read_only": 4
+    }
+  },
+  "diagnostics": [],
+  "evidence": [
+    {
+      "bindings": 4,
+      "kind": "orbitfabric.openobsw_opensvf.existing_target_binding_receipt",
+      "native_source_commits": {
+        "openobsw": "a4c56715cbf57e34d7812b71a4d5f32cf9285b18",
+        "opensvf": "9bf3f3a29696f695a6406080ad4436cb4a5154fc"
+      },
+      "no_new_allocations": true,
+      "status": "source_checked_candidate"
+    }
+  ],
+  "external_tools": [],
+  "inputs": {
+    "core_input_set": {
+      "kind": "orbitfabric.integration_input_set",
+      "reason": null,
+      "sha256": "578f6f8a0d390ac77d4d318ebc8343dab2487d565dde15af1ed395fcc7a5439b",
+      "status": "available",
+      "version": "0.1-candidate"
+    },
+    "operation_inputs": [],
+    "profile": {
+      "id": "g1-safe-evidence-existing-targets",
+      "kind": "orbitfabric.openobsw_opensvf.existing_target_binding_profile",
+      "profile_version": "0.3-existing-target-candidate",
+      "reason": null,
+      "sha256": "1c7aadd61f04dd0dbab0f56f4c9fb85bf020362ede6c0dbcd20e548c565e2c42",
+      "status": "available",
+      "version": "0.2.0"
+    }
+  },
+  "integration": {
+    "id": "orbitfabric-openobsw-opensvf",
+    "schema_version": "0.1-candidate"
+  },
+  "kind": "orbitfabric.integration_result",
+  "mappings": [
+    {
+      "id": "mapping.event.safe_entry",
+      "profile_bindings": [
+        "event.safe_entry"
+      ],
+      "sources": [
+        {
+          "domain": "events",
+          "id": "obc.safe_entry"
+        }
+      ],
+      "targets": [
+        {
+          "id": "safe_mode_entry",
+          "kind": "event",
+          "namespace": "obsw-srdb"
+        }
+      ]
+    },
+    {
+      "id": "mapping.event.thermal_limit",
+      "profile_bindings": [
+        "event.thermal_limit"
+      ],
+      "sources": [
+        {
+          "domain": "events",
+          "id": "obc.thermal_hard_limit"
+        }
+      ],
+      "targets": [
+        {
+          "id": "temperature_hard_limit",
+          "kind": "event",
+          "namespace": "obsw-srdb"
+        }
+      ]
+    },
+    {
+      "id": "mapping.tm.mode",
+      "profile_bindings": [
+        "tm.mode"
+      ],
+      "sources": [
+        {
+          "domain": "telemetry",
+          "id": "obc.mode"
+        }
+      ],
+      "targets": [
+        {
+          "id": "obc_mode",
+          "kind": "parameter",
+          "namespace": "obsw-srdb"
+        }
+      ]
+    },
+    {
+      "id": "mapping.tm.temperature",
+      "profile_bindings": [
+        "tm.temperature"
+      ],
+      "sources": [
+        {
+          "domain": "telemetry",
+          "id": "obc.temperature_raw"
+        }
+      ],
+      "targets": [
+        {
+          "id": "obc_temperature",
+          "kind": "parameter",
+          "namespace": "obsw-srdb"
+        }
+      ]
+    }
+  ],
+  "mission": {
+    "id": "safe_thermal_evidence_demo",
+    "model_version": "0.1.0",
+    "reason": null,
+    "status": "available"
+  },
+  "operation": {
+    "id": "existing_target_bindings"
+  },
+  "resolutions": [],
+  "result": "succeeded",
+  "result_version": "0.2-candidate"
+}
