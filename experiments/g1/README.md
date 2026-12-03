@@ -1,5 +1,7 @@
 # G1 — SAFE Is Not Ready: mission contract, native evidence, C+
 
+> **Consolidation candidate (2026-12-03):** The adapter-bound operational path is under [reader/](reader/README.md). The original runner and the documentation below are retained as the historical 2026-11-26 experiment and offline regression basis. No new live result or joint approval is claimed until recorded separately.
+
 **Status (2026-11-26):** executed and locally verified candidate; **independent G1 review and publication remain pending**.  
 **Scope:** bounded thermal observation experiment, not spacecraft operational recovery authorization.  
 **Owners:** proposed joint OrbitFabric / openOBSW / openSVF engineering discussion; upstream acceptance remains open.
