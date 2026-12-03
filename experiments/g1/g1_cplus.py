@@ -427,13 +427,13 @@ def run_live(gf: Path, core_dir: Path, evaluator_path: Path, out_dir: Path) -> N
                         "upstream adapter projection", "physical telemetry drop"],
     }
     docs = [
-        "# G1 C+ — one process, two observation windows", "",
+        "# G1 C+ - one process, two observation windows", "",
         "**Status:** local host-SIL candidate; independent review pending.",
         f"Run: `{run_id}`; Simulator PID during run: `{pid}` (one process).",
         f"Core Input Set SHA-256: `{core['core_input_set_sha256']}`.",
         f"openSVF `{pins['opensvf']}`; openOBSW `{pins['openobsw']}`.", "",
         "| | First retained window | Second fresh window |", "|---|---|---|",
-        f"| Simulated interval (s) | {start1:.1f}–{end1:.1f} | {start2:.1f}–{end2:.1f} |",
+        f"| Simulated interval (s) | {start1:.1f}-{end1:.1f} | {start2:.1f}-{end2:.1f} |",
         f"| HK1 | {len(first['observed']['post_hk1_raw'])} of 5 | {len(second['observed']['post_hk1_raw'])} of 5 |",
         f"| HK3 SAFE | {len(first['observed']['post_hk3_modes'])} of 5 | {len(second['observed']['post_hk3_modes'])} of 5 |",
         f"| Frozen v0.4 verdict | `{first['verdict']}` | `{second['verdict']}` |", "",

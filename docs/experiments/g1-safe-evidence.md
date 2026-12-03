@@ -1,4 +1,6 @@
-# SAFE Is Not Ready — G1 engineering-story evidence and review boundary
+# SAFE Is Not Ready: G1 engineering-story evidence and review boundary
+
+> Historical November 26 baseline. For the consolidated December 3 adapter-bound experiment, see the [current G1 guide](../../experiments/g1/README.md) and [review evidence](../../experiments/g1/evidence/g1-cplus-ad7a0ff089f4/README.md). The historical run and its evidence status are unchanged.
 
 **Status:** joint-discussion candidate / not yet an agreed G1 closeout.  
 **Source:** local, pinned openOBSW v0.20 + openSVF v1.3.0 host-SIL / OrbitFabric Core 1.3.0.

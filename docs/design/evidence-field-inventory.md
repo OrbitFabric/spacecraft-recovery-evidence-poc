@@ -1,4 +1,6 @@
-# G1 — Evidence field inventory (source-backed candidate v0.1)
+# G1: Evidence field inventory (source-backed candidate v0.1)
+
+> Historical source inventory at the G0 baseline. It is not the current G1 capture report or an approved schema. See the [consolidated G1 guide](../../experiments/g1/README.md) for the later adapter-bound experiment and its recorded evidence.
 
 **Status:** PROPOSAL / source inspection only; **not** an approved schema, runtime capture qualification, or Recovery Assessment Contract  
 **Date:** 2026-11-20  

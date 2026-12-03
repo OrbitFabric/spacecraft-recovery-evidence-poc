@@ -5,7 +5,7 @@ reader, guarded execution, or frozen evaluator. The experiment is owned by those
 components. The console displays their retained output only after completion;
 progress during execution is a stage indicator, not simulated live telemetry.
 
-From `experiments/g1`:
+From `experiments/g1` (see the [reader guide](../README.md) for prerequisites):
 
 ```bash
 ./run.sh                              # new host-SIL workspace under ~/orbitfabric-g1-runs
@@ -15,8 +15,11 @@ From `experiments/g1`:
 ```
 
 The `--replay` directory must contain `final-run/`, `guard-receipt.json`,
-`acquisition.json` and the two binding files under `attempts/g1/`. An extracted
-review archive with that layout also works. The local checksums and binding links
+`acquisition.json` and the two binding files under `attempts/g1/`. An extracted archive with all original files and that layout also works.
+The shared repository review subset contains derived receipt excerpts, not the
+original receipts, and is not a replay input. The public-facing live entry point has not yet been exercised end to end from a fresh checkout. The underlying runner passed locally on December 3, 2026; replay and presentation tests passed separately.
+
+The local checksums and binding links
 are checked before displaying the saved assessments. This is not an independent
 requalification, an authenticated evidence seal or a new live run.
 

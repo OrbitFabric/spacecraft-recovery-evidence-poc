@@ -6,7 +6,7 @@ A joint engineering proof of concept exploring the boundary between **spacecraft
 
 This is an open, collaborative investigation involving [OrbitFabric](https://github.com/OrbitFabric), [openOBSW](https://github.com/lipofefeyt/openobsw), and [openSVF](https://github.com/lipofefeyt/opensvf). The engineering question comes first; the technologies are here to help us answer it.
 
-> **Status (2026-11-26):** G0 source-feasibility reconciliation was merged in [PR #5](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/5) and [issue #1](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1) closed, retaining six G1 inputs. A **G1 local experimental review candidate** now provides A/B/C evidence plus a separate, one-process C+ host-SIL replay using openOBSW v0.20, openSVF v1.3.0 and OrbitFabric Core 1.3.0. **G1 evidence-contract approval, independent reproduction and joint acceptance remain pending.** Thermal `ADMISSIBLE` is not spacecraft return-to-operations authorization.
+> **Status (2026-12-03):** G0 source feasibility is closed. The G1 consolidated adapter-bound host-SIL experiment passed locally (run `g1-cplus-ad7a0ff089f4`), using the released adapter v0.1.2, openOBSW v0.20 and openSVF v1.3.0. Original review evidence is included. Independent reproduction, joint G1 acceptance and publication remain pending. A bounded thermal `ADMISSIBLE` verdict is not authorization to resume operations.
 
 ## The question
 
@@ -21,17 +21,17 @@ We want to distinguish four questions:
 3. **Integrity:** Is that evidence complete, correctly interpreted, and temporally trustworthy?
 4. **Assessment:** What conclusion, if any, is justified against explicit mission-level recovery criteria?
 
-A passing test is not automatically sufficient evidence, and a return to SAFE is not itself a return-to-operations authorization.
+A passing test is not automatically sufficient evidence, and entry into SAFE is not itself a return-to-operations authorization.
 
-## Three experiments, one engineering argument
+## Experimental contrast
 
 The original A/B/C design uses one thermal anomaly with controlled variations of *behavior* and *evidence availability*:
 
 | Case | Underlying behavior | Available evidence | Target assessment |
 | --- | --- | --- | --- |
-| **A · Recovery demonstrated** | Fault cleared; recovery conditions remain stable | Sufficient and valid | **ADMISSIBLE** |
-| **B · Recovery not demonstrated** | Fault persists or recurs | Sufficient and valid | **NOT ADMISSIBLE** |
-| **C · Evidence gap** | Same recovered behavior as A | Critical observation or continuity is missing | **INDETERMINATE** |
+| **A · Thermal clearance supported** | Simulated fault cleared; thermal observations remain below the limit | Sufficient and valid | **ADMISSIBLE** |
+| **B · Thermal clearance contradicted** | Fault persists or recurs | Sufficient and valid | **NOT ADMISSIBLE** |
+| **C · Evidence gap** | Same underlying execution as A | Critical observation or continuity is missing | **INDETERMINATE** |
 
 These are **story-local bounded recovery-assessment categories**, not native openSVF campaign verdicts. Local executions have produced candidate results, documented below and **pending independent G1 review**.
 
@@ -44,8 +44,9 @@ Malformed or unverifiable evidence must be **rejected at the input-validation bo
 | System | Role in the investigation |
 | --- | --- |
 | **openOBSW** | Actual onboard-software behavior in a controlled host-simulator execution: monitoring, events, mode management, and fault response |
-| **openSVF** | Simulation equipment, fault application and clearance, execution campaigns, telemetry acquisition, and native verification reports |
-| **OrbitFabric** | Mission-facing identities and intent, an explicitly authored recovery-assessment contract, evidence correlation, and interpretation of what the observations justify |
+| **openSVF** | Simulation equipment, fault application and clearance, native host-SIL execution infrastructure and parsed telemetry acquisition |
+| **PoC-local evaluator and reader** | Evidence admission, bounded thermal assessment, further-observation request, orchestration and supplemental checks |
+| **OrbitFabric Core and adapter** | Core-owned mission semantics and explicit read-only bindings to existing native SRDB definitions; no recovery-policy ownership |
 
 The precise interface between these roles is **to be jointly designed**, not imposed on either upstream project. This PoC does not assume that all proposed recovery semantics or evidence exporters already exist in OrbitFabric or openSVF.
 
@@ -57,28 +58,34 @@ Since that review, upstream changes have materially advanced the executable base
 
 - **openOBSW v0.19** ([release](https://github.com/lipofefeyt/openobsw/releases/tag/v0.19), commit `c9fdc5d`) adds the **v4 thermal sensor frame**, simulator mode-entry events, TM OBT timestamps, temperature/S12 event encoding corrections, and STM32H7 S12-to-SAFE coupling. The STM32H7 coupling has Renode evidence, **not hardware qualification**.
 - **openSVF** ([PR #198](https://github.com/lipofefeyt/opensvf/pull/198), commit `034945e`) pins v0.19, provides the F1 OBC thermal input model with fault injection and explicit clearance, decodes HK set 1 by SRDB, and includes source-backed upstream **A-like and B-like L3 integration tests**. Upstream openSVF CI passed at that commit.
-- **Scope changed:** across the v0.19 PR train, **#124–#126 and #128–#130 touched `src/`; only #127 did not**. The thermal input is **consumed only in the host simulator**, while FreeRTOS S12/SAFE coupling was demonstrated under Renode with a different parameter and not on hardware. See the [per-PR scope reconciliation](docs/gates/g0-source-baseline-20261120.md#4-scope-change-disclosure).
+- **Scope changed:** across the v0.19 PR train, **#124-#126 and #128-#130 touched `src/`; only #127 did not**. The thermal input is **consumed only in the host simulator**, while FreeRTOS S12/SAFE coupling was demonstrated under Renode with a different parameter and not on hardware. See the [per-PR scope reconciliation](docs/gates/g0-source-baseline-20261120.md#4-scope-change-disclosure).
 - **Residual caveat:** openOBSW's v0.19 release CI had 10 passed jobs and one ZynqMP bare-metal job failure at **toolchain installation**. This is not an all-green qualification, but it does not block host-SIL G1 design.
 - **Critical boundary:** the executed upstream tests are **not** OrbitFabric recovery verdicts, continuous TM evidence custody, or a PoC outcome C. Keeping SAFE after the fault clears is behavior under observation, not an autonomous return to operations.
 
 See [G0 source and CI reconciliation](docs/gates/g0-source-baseline-20261120.md) for pinned sources, PRs, scope changes and the disposition later closed via PR #5 and issue #1. The [Evidence Field Inventory v0.1 proposal](docs/design/evidence-field-inventory.md) identifies what can actually be captured, what requires qualification and what is still unavailable.
 
-## G1: locally executed experimental candidate (2026-11-26)
+## G1: consolidated adapter-bound reference experiment (2026-12-03)
 
-The [G1 engineering handoff](docs/experiments/g1-engineering-handoff-20261126.md), [baseline transition](docs/gates/g0-to-g1-baseline-transition-20261126.md), [reproduction guide](experiments/g1/README.md) and [user-workstation replay transcript](docs/experiments/g1-local-replay-observation-log-20261126.md) document a **PoC-local, not-yet-jointly-approved** host-SIL experiment:
+Start with the [Reference Project guide](experiments/g1/README.md). The [reader guide](experiments/g1/reader/README.md) documents the exact released adapter, dependencies, preparation and execution. From the repository root:
+
+```bash
+./experiments/g1/run.sh
+```
+
+The public-facing live entry point has not yet been exercised end to end from a fresh checkout. The underlying preparation and live runner passed locally, and console replay and presentation tests were verified separately.
 
 | Experiment | Observation boundary | Bounded thermal assessment |
 | --- | --- | --- |
-| A | Fault cleared; five HK1 at 650 raw, five HK3 SAFE | `ADMISSIBLE` |
-| B | Persistent fault; five HK1 at 1300 raw, five HK3 SAFE | `NOT_ADMISSIBLE` |
-| C | A's original run, with exactly three post-capture HK1 records deliberately withheld from the assessment view | `INDETERMINATE` |
-| C+ | Separate one-process host-SIL run: incomplete 5–10 s window, explicit further-observation request, fresh complete 10–15 s window | `INDETERMINATE` → later-window `ADMISSIBLE` |
+| A | Historical capture: five HK1 at 650 raw, five HK3 SAFE | `ADMISSIBLE` |
+| B | Historical capture: five HK1 at 1300 raw, five HK3 SAFE | `NOT_ADMISSIBLE` |
+| C | Exactly A minus three retained HK1 reports | `INDETERMINATE` |
+| C+ | Separate one-process run: 5-10 s incomplete retained view, 10-11 s read-only TC(20,3), 11-16 s fresh passive window | `INDETERMINATE` then later-window `ADMISSIBLE` |
 
-The previous **G0** basis was openOBSW v0.19 / openSVF `034945e`. **G1** executes against openOBSW v0.20 (`a4c56715`) / openSVF v1.3.0 (`9bf3f3a`), with a synthetic Core 1.3.0 Mission Model (`d0206f1`) validated and exported through OrbitFabric. A PoC-only binding enforces identities, signed raw-temperature units and the declared 1250-raw threshold; an isolated 1200-raw semantic drift is rejected even though Core lint/export accept the different model.
+C is an offline projection, not an independent run or physical telemetry loss. The C+ request reads an existing onboard parameter and does not change mode. The frozen v0.4 evaluator owns the five-second policy; the released adapter resolves native bindings without allocating IDs. A later assessment cannot repair earlier missing evidence. RC-03 remains partial, RC-04 is not demonstrated and RC-05 is bounded to the available capture and provenance checks.
 
-The observation request and five-second/five-sample policy belong to the **story-local evaluator and C+ runner**, not to Core, the released OrbitFabric adapter or an upstream openSVF API. C+ preserves a single simulator lifecycle and never reconstructs missing historical observations. The new assessment applies **only to the later thermal interval**. RC-03 remains partial, RC-04 is not demonstrated and RC-05 has limited, parsed-TM capture/provenance semantics. No SAFE→NOMINAL command is issued.
+The [consolidated review evidence](experiments/g1/evidence/g1-cplus-ad7a0ff089f4/README.md) contains the original parsed capture, views, assessments, adapter result and binding, build identity and checksum manifests. Receipt excerpts are derived, not original admission inputs. This shared subset is for inspection, not CLI replay; replay requires a complete retained work root. Unsigned hashes do not authenticate producer custody.
 
-The repository includes source code, frozen A/B/C fixtures, offline tests and reproduction steps. The **original full C+ runtime JSON and checksum sidecars remain on the execution workstation** and are **not included** in this draft PR; the linked transcript is a user-provided observation log, not authenticated producer evidence. The G1 results and criteria are **proposed for Gonçalo's independent review**, not accepted gate completion.
+The [November 26 handoff](docs/experiments/g1-engineering-handoff-20261126.md), [baseline transition](docs/gates/g0-to-g1-baseline-transition-20261126.md) and [historical transcript](docs/experiments/g1-local-replay-observation-log-20261126.md) preserve the earlier PoC-local run. Its 10-15 s second window and passive request are not the consolidated December 3 experiment. The [G1 review PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6) and issues #2-#4 remain open.
 
 ## Proposed gate plan
 
@@ -102,7 +109,7 @@ The original G0 questions are preserved as historical context. These issues now 
 3. [G1 · TM-listener observability and HK decoding](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/3)
 4. [G1 · Recovery criteria and A/B/C contrast](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/4)
 
-The [initial concept note and experimental design proposal](docs/proposals/README.md) are **historical discussion drafts**, not approved results. The index provides exact PDF fingerprints and upload status. Please review the issues against current source revisions before treating a design assumption as an implementation requirement.
+The [initial concept note and experimental design proposal](docs/proposals/README.md) are **historical discussion drafts**, not approved results. The index provides exact PDF fingerprints and historical provenance. Please review the issues against current source revisions before treating a design assumption as an implementation requirement.
 
 ## Working rules
 

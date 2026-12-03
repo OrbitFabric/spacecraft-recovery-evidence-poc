@@ -1,5 +1,7 @@
 # SAFE Is Not Ready | G1 engineering evidence and handoff dossier
 
+> Historical November 26 baseline. For the consolidated December 3 adapter-bound experiment, see the [current G1 guide](../../experiments/g1/README.md) and [review evidence](../../experiments/g1/evidence/g1-cplus-ad7a0ff089f4/README.md). The historical run and its evidence status are unchanged.
+
 **Version:** D0.1, 2026-11-26  
 **Status:** local technical execution PASS; **G0 source feasibility closed; independent G1 review and evidence-contract approval pending**.  
 **Publication:** G1 draft-review branch candidate; source and original A/B/C fixtures only. Full C+ runtime JSON remains on the execution workstation.  
@@ -24,7 +26,7 @@ OrbitFabric Core contributes validated mission entities and a declared fault thr
 | G1 assessment criteria | [PoC issue #4](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/4) | A/B/C semantics still subject to independent review |
 | G0/G1 source documentation | [Merged PoC PR #5](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/5) | Merged `5702a0a`; closes **G0 source feasibility**, not G1 schema or assessment |
 | Gonçalo G0 source update | [Issue #1 comment 6940902275](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-6940902275) | v0.19 enablers and original outstanding limits |
-| Gonçalo scope correction | [Issue #1 comment 7068637637](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-7068637637) | All v0.19 PRs #124–#130 except #127 touched `src/` |
+| Gonçalo scope correction | [Issue #1 comment 7068637637](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-7068637637) | All v0.19 PRs #124-#130 except #127 touched `src/` |
 | Gonçalo PR review response | [PR #5 comment 7068638035](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/5#issuecomment-7068638035) | Listener behavior, raw TM limitations, G0 closeout precondition |
 | openOBSW live G1 | [`a4c56715cbf57e34d7812b71a4d5f32cf9285b18`](https://github.com/lipofefeyt/openobsw/commit/a4c56715cbf57e34d7812b71a4d5f32cf9285b18), v0.20 | Actual onboard source executed by host simulator; not flight-board thermal verification |
 | openSVF live G1 | [`9bf3f3a29696f695a6406080ad4436cb4a5154fc`](https://github.com/lipofefeyt/opensvf/commit/9bf3f3a29696f695a6406080ad4436cb4a5154fc), v1.3.0 | Native thermal harness, parsed TM, no raw-wire claim |
@@ -41,7 +43,7 @@ OrbitFabric Core contributes validated mission entities and a declared fault thr
 6. **Core → native correlation:** one PoC-specific mapping from Core entity IDs to HK1 `TM(3,25)` signed BE int16, HK3 `TM(3,25)` SAFE=1, S5 `TM(5,4)` 0x0051 and 0x0002. Correlation with A/B/C v0.4 outputs: **PASS**; no verdict recomputation or upstream adapter extension.
 7. **Semantic drift adversarial test:** mutate isolated Mission Model to 1200 raw. Real Core lint/export both **PASS** (the altered mission is structurally and internally valid), while binding to frozen 1250-based evidence/policy is **BLOCKED** with `temperature binding/type/unit/threshold mismatch`. No original source changed.
 8. **C+ feasibility and realization:** reuse `ThermalHarness` from pinned openSVF upstream test fixture; two `run(50)` intervals in **one live host-simulator process** with one initialization and teardown. First retain 2/5 HK1 (only in a declared derived projection), assess INDETERMINATE before further acquisition, issue structured *new* observation request, then acquire 5/5 HK1 and HK3 from later simulation time and reassess with unmodified v0.4.
-9. **Live C+ qualified locally, 2026-11-26:** run ID `g1-cplus-a78b4f92c357`, one simulator PID `22296`, first window 5–10 s, second 10–15 s; first INDETERMINATE (HK1=2, HK3=5), second ADMISSIBLE (HK1=5, HK3=5). Five output-file SHA-256 checks verified `OK`. Full generated JSON and checksums remain at the user's local G1 workstation; **not copied into this repository candidate**. No independent reproduction is claimed.
+9. **Live C+ qualified locally, 2026-11-26:** run ID `g1-cplus-a78b4f92c357`, one simulator PID `22296`, first window 5-10 s, second 10-15 s; first INDETERMINATE (HK1=2, HK3=5), second ADMISSIBLE (HK1=5, HK3=5). Five output-file SHA-256 checks verified `OK`. Full generated JSON and checksums remain at the user's local G1 workstation; **not copied into this repository candidate**. No independent reproduction is claimed.
 10. **Test suite:** frozen evaluator self-test PASS; six C+ offline tests PASS (baseline identity, modified survivor rejection, non-HK1 omission rejection, earlier-window replay rejection, recurrence rejection, baseline + synthetic second-stage behavior); Core-native trace against actual Core export PASS. The synthetic offline second-window test is not substituted for the live C+ run.
 
 ## 4. Concrete observations and bounded conclusions
@@ -64,15 +66,15 @@ C+ never repairs original A/C record gaps. The two C+ windows share one host sim
 
 Commit-ready candidate subtree:
 
-- `experiments/g1/mission/` — nine Core YAML mission files.
-- `experiments/g1/g1_core_native_trace.py` — read-only contract/evidence validator.
-- `experiments/g1/g1_offline_evaluator_v0_4.py` — frozen independent local assessor.
-- `experiments/g1/g1_cplus.py` — continuous-process two-window runner and observation request.
-- `experiments/g1/test_g1_cplus.py` — six negative/regression tests.
-- `experiments/g1/fixtures/` — original A/B/C parsed-TM fixtures and hashes, frozen A/B/C verdicts.
-- `experiments/g1/README.md` — pins, expected semantics, reproduction commands.
-- `docs/experiments/g1-safe-evidence.md` — story-oriented explanation and questions for joint review.
-- `docs/experiments/g1-engineering-handoff-20261126.md` — **this dossier**.
+- `experiments/g1/mission/`: nine Core YAML mission files.
+- `experiments/g1/g1_core_native_trace.py`: read-only contract/evidence validator.
+- `experiments/g1/g1_offline_evaluator_v0_4.py`: frozen independent local assessor.
+- `experiments/g1/g1_cplus.py`: continuous-process two-window runner and observation request.
+- `experiments/g1/test_g1_cplus.py`: six negative/regression tests.
+- `experiments/g1/fixtures/`: original A/B/C parsed-TM fixtures and hashes, frozen A/B/C verdicts.
+- `experiments/g1/README.md`: pins, expected semantics, reproduction commands.
+- `docs/experiments/g1-safe-evidence.md`: story-oriented explanation and questions for joint review.
+- `docs/experiments/g1-engineering-handoff-20261126.md`: **this dossier**.
 
 All external source checkouts and simulator binaries remain upstream: no vendor source or executable is added. Re-run the commands in [`experiments/g1/README.md`](../../experiments/g1/README.md) using the stated commits. The released OrbitFabric openOBSW/openSVF adapter is **not** claimed to support generic thermal scenario projection or recovery judgments. Source tests should be reviewed as PoC-scoped reuse of upstream test fixtures, not a stable upstream API.
 
@@ -92,7 +94,7 @@ The SHA-256 check on 2026-11-26 returned `OK` for the first five files. It prove
 ## 6. GitHub gate reconciliation (2026-11-26)
 
 - [Gonçalo's 17 November G0 update](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-6940902275) established the upstream enabling changes and their limitations.
-- [Gonçalo's 21 November correction](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-7068637637) established that all v0.19 PRs #124–#130 except #127 touched `src/`. Section 4 in [PR #5](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/5) now lists the changes explicitly.
+- [Gonçalo's 21 November correction](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-7068637637) established that all v0.19 PRs #124-#130 except #127 touched `src/`. Section 4 in [PR #5](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/5) now lists the changes explicitly.
 - [His PR review](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/5#issuecomment-7068638035) stated G0 could close after that correction, with six residuals carried into G1.
 - PR #5 was merged on 2026-11-26 at `5702a0a6499b2d3a1dbcb52255f59d6df772aabb`; [issue #1](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1) was closed with the residual disposition recorded.
 - The historical G0 source basis remains openOBSW v0.19 / openSVF `034945e`; this **subsequent** locally executed G1 work pins openOBSW v0.20 / openSVF v1.3.0. Their evidence claims are not interchangeable.

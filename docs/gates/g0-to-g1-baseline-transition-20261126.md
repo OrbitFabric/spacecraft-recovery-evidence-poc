@@ -1,5 +1,7 @@
 # SAFE Is Not Ready | G0 → G1 source-baseline transition
 
+> Historical November 26 baseline. For the consolidated December 3 adapter-bound experiment, see the [current G1 guide](../../experiments/g1/README.md) and [review evidence](../../experiments/g1/evidence/g1-cplus-ad7a0ff089f4/README.md). The historical run and its evidence status are unchanged.
+
 **Status:** D0.2, 2026-11-26; G0 source-feasibility closeout recorded after PR #5 merge. **G1 technical contract and results pending joint review**.  
 **Scope:** provenance and interpretation of the PoC's successive source baselines. This document records the source progression *after* G0 closure; it does not approve an Evidence Bundle, approve RC-01..05, or authorize spacecraft recovery.
 
@@ -19,11 +21,11 @@ These baselines are chronological and complementary. G1 does not retroactively c
 | Story-local evaluator | Not implemented/qualified by G0 | Frozen experimental **v0.4** | Independent bounded thermal assessment of admitted observations, separate from openSVF's native campaign PASS/FAIL and separate from any spacecraft authorization. |
 | PoC C+ | Not in G0 | Executed locally, 2026-11-26 | One continuous host simulator; original first-window incomplete retention → `INDETERMINATE` → request for a **new** observation window → later-window `ADMISSIBLE`, without repairing historical evidence. |
 
-**Source pins and run claim:** The G1 result derives from the user-workstation replay, run ID `g1-cplus-a78b4f92c357`, one simulator PID `22296`, first 5–10 s, second 10–15 s. Its full original capture and assessments remain on the workstation, not in this draft repository package. Five output checksums were verified locally. See [G1 engineering handoff](../experiments/g1-engineering-handoff-20261126.md) and [`experiments/g1/README.md`](../../experiments/g1/README.md) once the G1 candidate is proposed for review.
+**Source pins and run claim:** The G1 result derives from the user-workstation replay, run ID `g1-cplus-a78b4f92c357`, one simulator PID `22296`, first 5-10 s, second 10-15 s. Its full original capture and assessments remain on the workstation, not in this draft repository package. Five output checksums were verified locally. See [G1 engineering handoff](../experiments/g1-engineering-handoff-20261126.md) and [`experiments/g1/README.md`](../../experiments/g1/README.md) once the G1 candidate is proposed for review.
 
 ## 3. What G0 established and what it did not
 
-The G0 source audit and Gonçalo's [17 November comment](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-6940902275) establish the host-simulator's ability to exercise a thermal fault, trigger S12/S5/SAFE, clear the simulated thermal input through the equipment model and observe housekeeping while remaining SAFE. The [21 November correction](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-7068637637) makes clear that **all openOBSW v0.19 PRs #124–#130 except #127 touched `src/`**; the thermal sensor fields themselves are still consumed only by the **host simulator**. STM32H7 Renode FDIR evidence exercises a **different parameter**, not the thermal closed-loop scenario, and is not hardware qualification.
+The G0 source audit and Gonçalo's [17 November comment](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-6940902275) establish the host-simulator's ability to exercise a thermal fault, trigger S12/S5/SAFE, clear the simulated thermal input through the equipment model and observe housekeeping while remaining SAFE. The [21 November correction](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1#issuecomment-7068637637) makes clear that **all openOBSW v0.19 PRs #124-#130 except #127 touched `src/`**; the thermal sensor fields themselves are still consumed only by the **host simulator**. STM32H7 Renode FDIR evidence exercises a **different parameter**, not the thermal closed-loop scenario, and is not hardware qualification.
 
 The full corrected list is already recorded in draft [PR #5](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/5), `docs/gates/g0-source-baseline-20261120.md`, section 4. The six residuals in its section 5 are carried into G1 rather than used as G0 exit blockers, consistent with [Gonçalo's PR #5 comment](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/5#issuecomment-7068638035).
 
@@ -54,7 +56,7 @@ The full corrected list is already recorded in draft [PR #5](https://github.com/
 | OBT/time semantics | G1 input | Distinguish OBT vs simulator tick time, S1 time-setting exception, reset/coverage limits |
 | Assessment acceptance / full RC-01..05 | Outside G0 | G1 local *candidate*, requires joint review; RC-03 partial, RC-04 absent, RC-05 bounded |
 
-**Next decision:** Independently review the G1/C+ draft PR and open G1 issues #2–#4, keeping the experimental verdicts bounded and the upstream boundaries explicit. G0 closure is complete; G1 acceptance remains open.
+**Next decision:** Independently review the G1/C+ draft PR and open G1 issues #2-#4, keeping the experimental verdicts bounded and the upstream boundaries explicit. G0 closure is complete; G1 acceptance remains open.
 
 ## 6. Primary references
 

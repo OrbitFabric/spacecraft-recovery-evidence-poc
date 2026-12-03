@@ -1,5 +1,7 @@
 # G1/C+ local host-SIL replay summary (user-provided shell transcript)
 
+> Historical November 26 baseline. For the consolidated December 3 adapter-bound experiment, see the [current G1 guide](../../experiments/g1/README.md) and [review evidence](../../experiments/g1/evidence/g1-cplus-ad7a0ff089f4/README.md). The historical run and its evidence status are unchanged.
+
 **Source:** shell output posted from the user workstation on 2026-11-26. This file is a *transcription* of the displayed command results, **not** the original host-SIL evidence bundle, cryptographically authenticated producer output, or independent reviewer execution.
 
 ## Offline checks

@@ -1,4 +1,4 @@
-# G0 baseline reconciliation — openOBSW v0.19 / openSVF 034945e
+# G0 baseline reconciliation: openOBSW v0.19 / openSVF 034945e
 
 **Date:** 2026-11-20  
 **Status:** Historical G0 source-audit candidate (2026-11-20); **G0 source feasibility closed 2026-11-26** after PR #5 merge and issue #1 closeout.  
