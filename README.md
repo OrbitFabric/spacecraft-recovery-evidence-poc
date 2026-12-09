@@ -8,7 +8,7 @@ This is an open, collaborative investigation involving [OrbitFabric](https://git
 
 > **Status (2026-12-03):** G0 source feasibility is closed. The G1 consolidated adapter-bound host-SIL experiment passed locally (run `g1-cplus-ad7a0ff089f4`), using the released adapter v0.1.2, openOBSW v0.20 and openSVF v1.3.0. Original review evidence is included. Independent reproduction, joint G1 acceptance and publication remain pending. A bounded thermal `ADMISSIBLE` verdict is not authorization to resume operations.
 
-The current review-delta candidate targets openSVF v1.4.0 while retaining openOBSW v0.20. The new run is pending; the December 3 result and its original evidence are not overwritten.
+**Review update (2026-12-09):** the [new C+ run](experiments/g1/evidence/g1-cplus-db3c1d041d16/README.md) passed locally through the public CLI from a clean checkout, using openSVF v1.4.0, unchanged openOBSW v0.20 and the released adapter v0.1.2. All four recorded TC-sync counters are zero. The December 3 result and original evidence remain unchanged.
 
 ## The question
 
@@ -66,7 +66,7 @@ Since that review, upstream changes have materially advanced the executable base
 
 See [G0 source and CI reconciliation](docs/gates/g0-source-baseline-20261120.md) for pinned sources, PRs, scope changes and the disposition later closed via PR #5 and issue #1. The [Evidence Field Inventory v0.1 proposal](docs/design/evidence-field-inventory.md) identifies what can actually be captured, what requires qualification and what is still unavailable.
 
-## G1: consolidated adapter-bound reference experiment (2026-12-03)
+## G1: consolidated adapter-bound reference experiment
 
 Start with the [Reference Project guide](experiments/g1/README.md). The [reader guide](experiments/g1/reader/README.md) documents the exact released adapter, dependencies, preparation and execution. From the repository root:
 
@@ -74,7 +74,7 @@ Start with the [Reference Project guide](experiments/g1/README.md). The [reader 
 ./experiments/g1/run.sh
 ```
 
-The public-facing live entry point has not yet been exercised end to end from a fresh checkout. The underlying preparation and live runner passed locally, and console replay and presentation tests were verified separately.
+The public-facing live entry point passed end to end from a fresh checkout on December 9, 2026, followed by read-only replay. Independent reproduction remains invited.
 
 | Experiment | Observation boundary | Bounded thermal assessment |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ The public-facing live entry point has not yet been exercised end to end from a 
 
 C is an offline projection, not an independent run or physical telemetry loss. The C+ request reads the same held onboard parameter slot as HK1 and does not change mode. It adds command-path and liveness evidence, not an independent temperature measurement. The frozen v0.4 evaluator owns the five-second policy; the released adapter resolves native bindings without allocating IDs. A later assessment cannot repair earlier missing evidence. RC-03 remains partial, RC-04 is not demonstrated and RC-05 is bounded to the available capture and provenance checks.
 
-The [consolidated review evidence](experiments/g1/evidence/g1-cplus-ad7a0ff089f4/README.md) contains the original parsed capture, views, assessments, adapter result and binding, build identity and checksum manifests. Receipt excerpts are derived, not original admission inputs. This shared subset is for inspection, not CLI replay; replay requires a complete retained work root. Unsigned hashes do not authenticate producer custody.
+The [December 3 review evidence](experiments/g1/evidence/g1-cplus-ad7a0ff089f4/README.md) contains the original parsed capture, views, assessments, adapter result and binding, build identity and checksum manifests. Receipt excerpts are derived, not original admission inputs. This shared subset is for inspection, not CLI replay; replay requires a complete retained work root. Unsigned hashes do not authenticate producer custody. The [December 9 review evidence](experiments/g1/evidence/g1-cplus-db3c1d041d16/README.md) is a separate verified subset for openSVF v1.4.0.
 
 The [November 26 handoff](docs/experiments/g1-engineering-handoff-20261126.md), [baseline transition](docs/gates/g0-to-g1-baseline-transition-20261126.md) and [historical transcript](docs/experiments/g1-local-replay-observation-log-20261126.md) preserve the earlier PoC-local run. Its 10-15 s second window and passive request are not the consolidated December 3 experiment. The [G1 review PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6) and issues #2-#4 remain open.
 

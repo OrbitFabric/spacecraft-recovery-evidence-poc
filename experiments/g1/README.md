@@ -4,7 +4,7 @@ A reproducible engineering investigation of the difference between spacecraft be
 
 **Status (2026-12-03):** consolidated adapter-bound host-SIL experiment passed locally, run `g1-cplus-ad7a0ff089f4`. Independent reproduction, joint G1 acceptance and publication remain pending. The assessment is limited to the specified thermal observation window, not spacecraft recovery authorization.
 
-The review-delta live candidate now targets openSVF v1.4.0 with openOBSW v0.20 and the identical Release binary. The December 3 evidence remains unchanged and is reproducible from its [original reader revision](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/b091f25a233ce2ecb750a8dd7b7f8820bf755e56/experiments/g1). The new baseline requires a new run before any result is claimed.
+**Review update (2026-12-09):** [C+ rerun `g1-cplus-db3c1d041d16`](evidence/g1-cplus-db3c1d041d16/README.md) passed locally on openSVF v1.4.0 with openOBSW v0.20 and the identical Release binary. The four recorded `tc_syncs_missed` counters are zero. The December 3 evidence remains unchanged and is reproducible from its [original reader revision](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/b091f25a233ce2ecb750a8dd7b7f8820bf755e56/experiments/g1).
 
 ## Start here
 
@@ -14,11 +14,13 @@ From the repository root, on Linux or WSL with Python 3.12, Git, CMake, Ninja, a
 ./experiments/g1/run.sh
 ```
 
-Use `--verbose` for full execution logs, `--plain` for non-interactive output, or `--work-root /absolute/new/g1-runtime` to choose a new workspace whose parent exists. The console performs offline checks, isolated preparation and one live experiment. The underlying preparation and live runner passed locally on December 3; console replay and presentation tests passed separately. The public-facing live entry point has not yet been exercised end to end from a fresh checkout.
+Use `--verbose` for full execution logs, `--plain` for non-interactive output, or `--work-root /absolute/new/g1-runtime` to choose a new workspace whose parent exists. The console performs offline checks, isolated preparation and one live experiment. The public CLI passed end to end from a fresh checkout on December 9, followed by read-only replay. The December 3 run used the underlying reader workflow.
 
 For exact dependency pins, build identity, stage-by-stage execution and output details see the [reader guide](reader/README.md). For console behavior and replay requirements see the [console guide](reader/ux/README.md).
 
 ## Inspect the recorded experiment
+
+The [December 9 review evidence](evidence/g1-cplus-db3c1d041d16/README.md) contains the original retained capture, projections, assessments, binding, Integration Result and build record, plus explicitly derived receipt excerpts and path-redacted CLI transcripts. Verify its subset with `sha256sum -c SHA256SUMS` from that directory.
 
 The [December 3 review evidence](evidence/g1-cplus-ad7a0ff089f4/README.md) includes the original parsed telemetry capture, assessment views, assessments, adapter binding and Integration Result, decoded observations, build record and checksum manifests. It also contains explicitly derived receipt excerpts. Verify the shared subset:
 
@@ -51,7 +53,7 @@ C is an offline projection of A, not a separate execution or physical telemetry 
 
 - OrbitFabric Core 1.3.0 owns the validated mission entities and declared threshold.
 - Released OrbitFabric openOBSW/openSVF adapter v0.1.2 resolves four existing native targets without allocating IDs.
-- openOBSW v0.20 executes native monitoring, events and mode behavior; openSVF supplies stimulus and parsed telemetry acquisition (v1.3.0 in the December 3 evidence; v1.4.0 in the review-delta live candidate).
+- openOBSW v0.20 executes native monitoring, events and mode behavior; openSVF supplies stimulus and parsed telemetry acquisition (v1.3.0 in the December 3 evidence; v1.4.0 in the December 9 run).
 - The frozen PoC evaluator v0.4 owns the five-second, five-sample thermal policy. The PoC reader and runner own admission, additional-observation orchestration and supplemental checks.
 
 The model declares a fault above 1250 raw; the assessment requires values strictly below 1250 for clearance. RC-03 remains partial, RC-04 is not demonstrated and RC-05 is bounded to the available capture and provenance checks. No SAFE exit, full spacecraft readiness, authenticated raw-wire custody or flight-hardware qualification is claimed.

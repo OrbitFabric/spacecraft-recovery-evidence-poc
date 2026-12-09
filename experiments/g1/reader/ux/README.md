@@ -16,8 +16,8 @@ From `experiments/g1` (see the [reader guide](../README.md) for prerequisites):
 
 The `--replay` directory must contain `final-run/`, `guard-receipt.json`,
 `acquisition.json` and the two binding files under `attempts/g1/`. An extracted archive with all original files and that layout also works.
-The shared repository review subset contains derived receipt excerpts, not the
-original receipts, and is not a replay input. The public-facing live entry point has not yet been exercised end to end from a fresh checkout. The underlying runner passed locally on December 3, 2026; replay and presentation tests passed separately.
+The shared repository review subsets contain derived receipt excerpts, not the
+original receipts, and are not replay inputs. The public live entry point passed end to end from a fresh checkout on December 9, 2026, with openSVF v1.4.0 and openOBSW v0.20. Replay passed separately on the same recorded evidence. See the [December 9 run](../../evidence/g1-cplus-db3c1d041d16/README.md).
 
 The local checksums and binding links
 are checked before displaying the saved assessments. This is not an independent
