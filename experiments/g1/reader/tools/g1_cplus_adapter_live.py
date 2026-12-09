@@ -26,6 +26,7 @@ import sys
 import uuid
 
 from r105b_runtime import BoundRuntime, set_nominal_at_obt
+from g1_svf14_contract import SVF as SVF14_PIN, SIM as REQUIRED_SIM_SHA, check_link_counters, check_recorded_health
 from g1_s3_coverage import inspect_s3
 from g1_reobservation import correlate_read_only, check_post_clear_events, check_stimulus, admit_release_guard
 from datetime import datetime, timezone
@@ -171,7 +172,7 @@ def assess_view(ev, source: list[dict], chosen: list[dict],
                 selected: set[int], omissions: set[int],
                 start: float, end: float, link_health: dict) -> dict:
     checked_view(ev, source, chosen, selected, omissions, start, end)
-    ev.check_link_counters(link_health, len(source))
+    check_link_counters(ev, link_health, len(source))
     need(link_health.get("healthy") is True, "producer link not healthy")
     return ev.blind_assessment_subprocess(
         ev.admitted_envelope(chosen, start, end, link_health)
@@ -212,20 +213,21 @@ def rev(path: Path) -> str:
 
 
 def check_pinned_sil(gf: Path, ev, build_manifest: Path) -> dict:
-    """Reader mode: source pins + recorded *this build* identity, not old host hash."""
+    """G1 review delta: new SVF pin and identical OpenOBSW Release binary."""
     from r0_build_identity import verify_build_record
 
     svf = gf / "upstream/opensvf"
     obsw = gf / "upstream/openobsw"
     a, b = rev(svf), rev(obsw)
-    need(a == ev.SVF_PIN and b == ev.OBSW_PIN,
+    need(a == SVF14_PIN and b == ev.OBSW_PIN,
          f"unqualified upstream pins: openSVF={a} openOBSW={b}")
     record = verify_build_record(gf, build_manifest,
-                                 expected_svf=ev.SVF_PIN, expected_obsw=ev.OBSW_PIN)
+                                 expected_svf=SVF14_PIN, expected_obsw=ev.OBSW_PIN)
+    need(record["simulator"]["sha256"] == REQUIRED_SIM_SHA, "OpenOBSW Release binary differs from independently reproduced identity")
     return {"opensvf": a, "openobsw": b,
             "simulator_sha256": record["simulator"]["sha256"],
             "build_record_sha256": file_digest(build_manifest),
-            "source_identity_basis": "pinned_git_commits_plus_recorded_local_build",
+            "source_identity_basis": "pinned_git_commits_plus_exact_reproduced_release_binary",
             "original_2026_11_26_simulator_sha256": ev.SIMULATOR_SHA256}
 
 
@@ -380,6 +382,7 @@ def run_live(gf: Path, core_dir: Path, evaluator_path: Path, out_dir: Path, buil
         request_start = h.t
         request_begin_index = len(observations)
         link_before_request = h.adapter.link_health().to_dict()
+        check_link_counters(ev, link_before_request, len(observations))
         seq = h.tc(20, 3, struct.pack('>H', bindings.temperature_parameter_id))
         h.run(10)  # isolated one-second interval; passive windows exclude it
         h.take()
@@ -389,6 +392,7 @@ def run_live(gf: Path, core_dir: Path, evaluator_path: Path, out_dir: Path, buil
         native_response = correlate_read_only(request_rows, seq,
                          bindings.temperature_parameter_id, int(NOMINAL_RAW))
         link_after_request = h.adapter.link_health().to_dict()
+        check_link_counters(ev, link_after_request, len(observations))
         need(link_after_request['healthy'] and all(link_after_request[k] == link_before_request[k] + 1
               for k in ('tc_sent', 'tc_accepted', 'tc_completed')) and
              link_after_request['tc_rejected'] == link_before_request['tc_rejected'],
@@ -461,6 +465,7 @@ def run_live(gf: Path, core_dir: Path, evaluator_path: Path, out_dir: Path, buil
         "live_binding_source": {"operation": "existing_target_bindings",
             "adapter_artifact_sha256": artifact_digest,
             "official_release_guard_sha256": guard_receipt_digest,
+             "binding_admission_scope": "PoC-local SVF14 delta using unchanged released guard and sealed oracle reference",
             "s12_parameter_id_from_adapter": bindings.temperature_parameter_id,
             "s12_hard_limit_from_adapter": bindings.hard_limit_raw,
             "s12_event_id_from_adapter": bindings.hard_event_id,
@@ -481,6 +486,7 @@ def run_live(gf: Path, core_dir: Path, evaluator_path: Path, out_dir: Path, buil
                        "original_packet_indices": sorted(w2)},
         },
     }
+    check_recorded_health(source)
     source_digest = digest_bytes(as_json(source))
     view_one = {
         "kind": "g1.story_local_assessment_projection",
@@ -523,13 +529,16 @@ def run_live(gf: Path, core_dir: Path, evaluator_path: Path, out_dir: Path, buil
         f"openSVF `{pins['opensvf']}`; openOBSW `{pins['openobsw']}`.", "",
         "| | First retained window | Second fresh window |", "|---|---|---|",
         f"| Simulated interval (s) | {start1:.1f}-{end1:.1f} | {start2:.1f}-{end2:.1f} |",
-        f"| HK1 | {len(first['observed']['post_hk1_raw'])} of 5 | {len(second['observed']['post_hk1_raw'])} of 5 |",
+        f"| Retained HK1 | {len(first['observed']['post_hk1_raw'])} of 5 | {len(second['observed']['post_hk1_raw'])} of 5 |",
         f"| HK3 SAFE | {len(first['observed']['post_hk3_modes'])} of 5 | {len(second['observed']['post_hk3_modes'])} of 5 |",
         f"| Frozen v0.4 verdict | `{first['verdict']}` | `{second['verdict']}` |", "",
         "First assessment was completed before fresh acquisition; the observation request",
         "was produced from its admitted UNKNOWN coverage criteria. Original omitted",
         f"HK1 packet indices: `{sorted(omitted)}`; these were not reconstructed.",
+        "All five first-window HK1 reports were captured; three were omitted only in the retained view.",
         "A read-only TC(20,3) was sent between the two passive windows; exact S1 replies and TM(20,2) were correlated.",
+        "TM(20,2) reports the same held onboard parameter slot as HK1, not a second temperature source.",
+        "OpenSVF LinkHealth.tc_syncs_missed: 0 at both assessments and before/after the request.",
         "The second view retains initial fault-entry TM but uses **only new** post-fault",
         "HK from the second window. The full source capture retains both intervals.", "",
         "The second verdict applies only to the **later interval**. It does not",

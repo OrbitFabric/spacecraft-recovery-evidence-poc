@@ -53,6 +53,7 @@ class ConsoleTests(unittest.TestCase):
                 self.assertNotIn(x,text)
             self.assertEqual(before,{p:c.digest(p) for p in work.rglob('*') if p.is_file()})
     def test_native_version_label_requires_exact_revision(self):
+        self.assertEqual(c.native_release_label('opensvf', '2379d071fd54e00a84397151f94fddbedb50d3a5'), ('openSVF', 'v1.4.0'))
         self.assertEqual(c.native_release_label('openobsw', c.NATIVE_RELEASES['openobsw'][2]), ('openOBSW','v0.20'))
         self.assertEqual(c.native_release_label('openobsw', 'a4c56715cbf5'+'0'*28), ('openOBSW','revision a4c56715cbf5'))
         self.assertEqual(c.native_release_label('other', 'f'*40), ('other','revision ffffffffffff'))

@@ -6,7 +6,7 @@ E="$(dirname "$READER")"
 T="$READER/tools"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 GIT_OPTIONAL_LOCKS=0
 unset PYTHONPATH PYTHONHOME
-SVF=9bf3f3a29696f695a6406080ad4436cb4a5154fc
+SVF=2379d071fd54e00a84397151f94fddbedb50d3a5
 OBSW=a4c56715cbf57e34d7812b71a4d5f32cf9285b18
 PRODUCER=d0206f11d31922581a05b96ee76d05bf7b0d6870
 CATALOG_CORE=8037759580f251714b3d0ddd9b5ed7058e161d3c
@@ -23,6 +23,7 @@ offline(){
   "$PYTHON" "$E/g1_offline_evaluator_v0_4.py" --self-test
   "$PYTHON" "$E/test_g1_cplus.py"
   "$PYTHON" -m unittest discover -s "$READER/tests" -v
+  "$PYTHON" -m unittest discover -s "$READER/ux" -v
   (cd "$E/fixtures"; sha256sum -c g1-thermal-ab.sha256; sha256sum -c g1-thermal-c.sha256; sha256sum -c g1-offline-verdicts-v0_4.sha256)
   printf '%s  %s\n' d73df85e728eec9fca01fe817263a9a27aaddd5d19b77b0fa42158f0d46f11f7 "$E/g1_offline_evaluator_v0_4.py" | sha256sum -c -
   echo 'G1 CONSOLIDATED OFFLINE: PASS (no live claim)'
@@ -42,6 +43,7 @@ work_config(){
   ORACLE="$WORK/oracle/R108C31B_SEMANTIC_ORACLE"
   OZIP="$WORK/R108_SEMANTIC_ORACLE_PUBLIC_V2.zip"
   REF="$ORACLE/reference/g1"
+  PROFILE="$READER/profiles/g1-svf14.yaml"
   GUARD="$WORK/guard-host/bin/python"
   ATTEMPT="$WORK/attempts/g1"
 }
@@ -63,6 +65,7 @@ prepare(){
   PATH="$GF/.venv/bin:$PATH" cmake --build "$GF/build/openobsw" --target obsw_sim
   mkdir -p "$GF/upstream/opensvf/bin"
   cp "$GF/build/openobsw/sim/obsw_sim" "$GF/upstream/opensvf/bin/obsw_sim"
+  printf '%s  %s\n' 4672bdc9473d6097b6a7dfba4085992b4013b6e99b84f4f1e97c628ef662ba7b "$GF/upstream/opensvf/bin/obsw_sim" | sha256sum -c -
   "$V" -m pip check
   "$V" -m pip freeze --all > "$GF/python-dependencies.lock.txt"
   "$V" "$T/r0_build_identity.py" --work "$GF" --svf-pin "$SVF" --obsw-pin "$OBSW" --write "$GF/r0-build-record.json"
@@ -89,17 +92,18 @@ prepare(){
   curl -fsSL --retry 2 -o "$OZIP" https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/releases/download/qualification-oracle-v2/R108_SEMANTIC_ORACLE_PUBLIC_V2.zip
   printf '%s  %s\n' "$ORACLE_SHA" "$OZIP" | sha256sum -c -
   unzip -q "$OZIP" -d "$WORK/oracle"
+  "$V" "$READER/tests/check_svf14_oracle_delta.py" --oracle-archive "$OZIP"
   # Oracle v2 already carries the frozen, reviewed Core 1.3.0 Integration Input Set.
   # Do not silently substitute a newly exported model for those exact bytes.
   INSTANCE="$("$GUARD" -c 'import json,sys; print(json.load(open(sys.argv[1]))["instance_id"])' "$WORK/install.json")"
   WHEEL="$("$GUARD" -c 'import json,sys; print(json.load(open(sys.argv[1]))["wheel_path"])' "$WORK/acquisition.json")"
   OPENOBSW_ROOT="$GF/upstream/openobsw" OPENSVF_ROOT="$GF/upstream/opensvf" \
-     "$GUARD" "$WORK/adapter-source/tools/guarded_execution/supported_runner.py" \
-     --lane g1 --instance "$INSTANCE" --state-root "$WORK/adapter-state" --workspace "$WORK/attempts" \
+     "$GUARD" "$T/g1_svf14_guard.py" \
+     --adapter-source "$WORK/adapter-source" --instance "$INSTANCE" --state-root "$WORK/adapter-state" --workspace "$WORK/attempts" \
      --output "$ATTEMPT" --core-manifest "$REF/core/integration_input_manifest.json" \
-     --profile "$REF/profile-v03.yaml" --wheel "$WHEEL" --wheel-sha "$WHEEL_SHA" \
+     --profile "$PROFILE" --wheel "$WHEEL" --wheel-sha "$WHEEL_SHA" \
      --descriptor-sha "$DESC_SHA" --oracle-archive "$OZIP" --oracle-root "$ORACLE" > "$WORK/guard-receipt.json"
-  "$V" -c 'import sys; sys.path.insert(0,sys.argv[1]); from g1_reobservation import admit_release_guard; from pathlib import Path; admit_release_guard(*map(Path,sys.argv[2:])); print("G1 SUPPORTED BINDING: PASS")' \
+  "$V" -c 'import sys; sys.path.insert(0,sys.argv[1]); from g1_reobservation import admit_release_guard; from pathlib import Path; admit_release_guard(*map(Path,sys.argv[2:])); print("G1 SVF14 POC BINDING DELTA: PASS")' \
      "$T" "$WORK/guard-receipt.json" "$ATTEMPT/integration_result.json" "$ATTEMPT/existing_target_bindings.json"
   echo "G1 PREPARATION: PASS (no host-SIL executed); work=$WORK"
 }
@@ -109,7 +113,7 @@ live(){
   OUT="$WORK/final-run"
   [[ ! -e "$OUT" ]] || fail 'final-run already exists; preserve it'
   common=(--integration-result "$ATTEMPT/integration_result.json" --bindings "$ATTEMPT/existing_target_bindings.json"
-          --profile "$REF/profile-v03.yaml" --core-manifest "$REF/core/integration_input_manifest.json"
+          --profile "$PROFILE" --core-manifest "$REF/core/integration_input_manifest.json"
           --openobsw "$GF/upstream/openobsw" --opensvf "$GF/upstream/opensvf")
   "$V" "$T/g1_cplus_adapter_live.py" --gf "$GF" --core-dir "$REF/core" --evaluator "$E/g1_offline_evaluator_v0_4.py" \
      --build-record "$GF/r0-build-record.json" --guard-receipt "$WORK/guard-receipt.json" --out "$OUT" "${common[@]}"

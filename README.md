@@ -8,6 +8,8 @@ This is an open, collaborative investigation involving [OrbitFabric](https://git
 
 > **Status (2026-12-03):** G0 source feasibility is closed. The G1 consolidated adapter-bound host-SIL experiment passed locally (run `g1-cplus-ad7a0ff089f4`), using the released adapter v0.1.2, openOBSW v0.20 and openSVF v1.3.0. Original review evidence is included. Independent reproduction, joint G1 acceptance and publication remain pending. A bounded thermal `ADMISSIBLE` verdict is not authorization to resume operations.
 
+The current review-delta candidate targets openSVF v1.4.0 while retaining openOBSW v0.20. The new run is pending; the December 3 result and its original evidence are not overwritten.
+
 ## The question
 
 A spacecraft enters SAFE after an anomaly. Later, the triggering condition appears to have cleared.
@@ -81,7 +83,7 @@ The public-facing live entry point has not yet been exercised end to end from a 
 | C | Exactly A minus three retained HK1 reports | `INDETERMINATE` |
 | C+ | Separate one-process run: 5-10 s incomplete retained view, 10-11 s read-only TC(20,3), 11-16 s fresh passive window | `INDETERMINATE` then later-window `ADMISSIBLE` |
 
-C is an offline projection, not an independent run or physical telemetry loss. The C+ request reads an existing onboard parameter and does not change mode. The frozen v0.4 evaluator owns the five-second policy; the released adapter resolves native bindings without allocating IDs. A later assessment cannot repair earlier missing evidence. RC-03 remains partial, RC-04 is not demonstrated and RC-05 is bounded to the available capture and provenance checks.
+C is an offline projection, not an independent run or physical telemetry loss. The C+ request reads the same held onboard parameter slot as HK1 and does not change mode. It adds command-path and liveness evidence, not an independent temperature measurement. The frozen v0.4 evaluator owns the five-second policy; the released adapter resolves native bindings without allocating IDs. A later assessment cannot repair earlier missing evidence. RC-03 remains partial, RC-04 is not demonstrated and RC-05 is bounded to the available capture and provenance checks.
 
 The [consolidated review evidence](experiments/g1/evidence/g1-cplus-ad7a0ff089f4/README.md) contains the original parsed capture, views, assessments, adapter result and binding, build identity and checksum manifests. Receipt excerpts are derived, not original admission inputs. This shared subset is for inspection, not CLI replay; replay requires a complete retained work root. Unsigned hashes do not authenticate producer custody.
 

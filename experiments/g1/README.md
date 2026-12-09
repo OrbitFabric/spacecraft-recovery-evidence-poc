@@ -4,6 +4,8 @@ A reproducible engineering investigation of the difference between spacecraft be
 
 **Status (2026-12-03):** consolidated adapter-bound host-SIL experiment passed locally, run `g1-cplus-ad7a0ff089f4`. Independent reproduction, joint G1 acceptance and publication remain pending. The assessment is limited to the specified thermal observation window, not spacecraft recovery authorization.
 
+The review-delta live candidate now targets openSVF v1.4.0 with openOBSW v0.20 and the identical Release binary. The December 3 evidence remains unchanged and is reproducible from its [original reader revision](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/b091f25a233ce2ecb750a8dd7b7f8820bf755e56/experiments/g1). The new baseline requires a new run before any result is claimed.
+
 ## Start here
 
 From the repository root, on Linux or WSL with Python 3.12, Git, CMake, Ninja, a C compiler, curl, unzip and access to GitHub and Python package sources:
@@ -39,17 +41,17 @@ Replay checks the retained evidence and displays saved assessments without runni
 | A | Historical capture: five HK1 at 650 raw, five HK3 SAFE | `ADMISSIBLE` |
 | B | Historical capture: five HK1 at 1300 raw, five HK3 SAFE | `NOT_ADMISSIBLE` |
 | C | Exactly A minus three retained HK1 reports | `INDETERMINATE` |
-| C+ first window | 5-10 s; HK1 2/5, HK3 SAFE 5/5 | `INDETERMINATE` |
+| C+ first window | 5-10 s; all five HK1 captured, three left out after capture; retained HK1 2/5, HK3 SAFE 5/5 | `INDETERMINATE` |
 | C+ additional request | 10-11 s; read-only TC(20,3), correlated native responses | Additional observation |
 | C+ fresh window | 11-16 s; HK1 5/5 at 650 raw, HK3 SAFE 5/5 | `ADMISSIBLE` |
 
-C is an offline projection of A, not a separate execution or physical telemetry loss. C+ is a separate continuous host-SIL run with one simulator process. The first assessment remains unchanged. The later window contains fresh housekeeping reports; the intervening parameter response is a held onboard value, not an independent sensor measurement.
+C is an offline projection of A, not a separate execution or physical telemetry loss. C+ is a separate continuous host-SIL run with one simulator process. The first assessment remains unchanged. The later window contains fresh housekeeping reports; the intervening parameter response reads the same held onboard parameter slot as HK1; it adds command-path and liveness evidence, not an independent temperature measurement.
 
 ## Responsibilities and scope
 
 - OrbitFabric Core 1.3.0 owns the validated mission entities and declared threshold.
 - Released OrbitFabric openOBSW/openSVF adapter v0.1.2 resolves four existing native targets without allocating IDs.
-- openOBSW v0.20 executes native monitoring, events and mode behavior; openSVF v1.3.0 supplies stimulus and parsed telemetry acquisition.
+- openOBSW v0.20 executes native monitoring, events and mode behavior; openSVF supplies stimulus and parsed telemetry acquisition (v1.3.0 in the December 3 evidence; v1.4.0 in the review-delta live candidate).
 - The frozen PoC evaluator v0.4 owns the five-second, five-sample thermal policy. The PoC reader and runner own admission, additional-observation orchestration and supplemental checks.
 
 The model declares a fault above 1250 raw; the assessment requires values strictly below 1250 for clearance. RC-03 remains partial, RC-04 is not demonstrated and RC-05 is bounded to the available capture and provenance checks. No SAFE exit, full spacecraft readiness, authenticated raw-wire custody or flight-hardware qualification is claimed.

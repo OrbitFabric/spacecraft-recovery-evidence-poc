@@ -142,6 +142,9 @@ def analyze(*, result_path: Path, artifact_path: Path, profile_path: Path,
     require(full['source_revisions'] == {'openobsw': doc['sources']['openobsw_commit'],
                                          'opensvf': doc['sources']['opensvf_commit']},
             'G1 capture source baseline mismatch')
+    from g1_svf14_contract import SVF as SVF14_PIN, check_recorded_health
+    if full['source_revisions']['opensvf'] == SVF14_PIN:
+        check_recorded_health(full)
     require(results['core']['core_input_set_sha256'] == doc['sources']['core_input_set_sha256'],
             'G1 evaluated Core input does not match installed adapter artifact')
     check_source_view(full, first, 'first')

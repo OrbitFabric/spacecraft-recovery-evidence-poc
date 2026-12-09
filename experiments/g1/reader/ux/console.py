@@ -25,6 +25,8 @@ NATIVE_RELEASES = {
 
 
 def native_release_label(name, revision):
+    if name == "opensvf" and revision == "2379d071fd54e00a84397151f94fddbedb50d3a5":
+        return "openSVF", "v1.4.0"
     display, version, commit = NATIVE_RELEASES.get(name, (name, None, None))
     return display, version if revision == commit else f"revision {revision[:12]}"
 
@@ -67,7 +69,9 @@ def read_evidence(work):
     acq = load(work / "acquisition.json")
     binding = work / "attempts/g1/existing_target_bindings.json"
     result = work / "attempts/g1/integration_result.json"
-    require(guard["decision"] == "GUARDED_EXECUTION_PASS" and guard["supported_lane"] == "g1"
+    svf14 = full["source_revisions"].get("opensvf") == "2379d071fd54e00a84397151f94fddbedb50d3a5"
+    lane_ok = guard.get("poc_lane") == "g1-svf14-delta" if svf14 else guard.get("supported_lane") == "g1"
+    require(guard["decision"] == "GUARDED_EXECUTION_PASS" and lane_ok
             and guard["operation"] == "existing_target_bindings" and guard["returncode"] == 0
             and guard["wheel_sha256"] == acq["wheel_sha256"] == WHEEL
             and guard["descriptor_sha256"] == acq["descriptor_sha256"] == DESC
@@ -78,6 +82,12 @@ def read_evidence(work):
             and digest(result) == guard["result_sha256"] == d["adapter_integration_result_sha256"]
             and digest(guard_path) == full["live_binding_source"]["official_release_guard_sha256"],
             "adapter provenance mismatch")
+    if svf14:
+        sys.path.insert(0, str(READER / "tools"))
+        from g1_reobservation import admit_release_guard
+        from g1_svf14_contract import check_recorded_health
+        admit_release_guard(guard_path, result, binding)
+        check_recorded_health(full)
     require(full["run_id"] == a["run_id"] == d["run_id"] and
             digest(out / "g1-cplus-full-capture.json") == d["g1_capture_sha256"] and
             digest(out / "g1-cplus-assessments.json") == d["g1_assessments_sha256"] and
@@ -192,7 +202,7 @@ def render(work, replay=True, plain=False, log=None):
                                ("TM(1,7) Completion", "completion_packet_index")):
                 p.pair(label, f"correlated, packet #{n[key]}")
             p.pair("Onboard held value", degrees(n["raw_value_held"]))
-            p.line("  Held parameter is not a new independent sensor measurement.", "dim")
+            p.line("  Same held parameter slot as HK1; not a new independent sensor measurement.", "dim")
         p.section(title)
         start, end = a["assessment_intervals"][name]
         p.pair("Window", f"{start:g} - {end:g} s")
@@ -215,6 +225,7 @@ def render(work, replay=True, plain=False, log=None):
     p.pair("Post-clear parsed S5 events", len(a["post_clear_s5"]["observed_events"]))
     p.pair("Parsed TM", len(f["observations"]))
     p.pair("Reported TM drops", f["link_health_at_second_assessment"]["tm_dropped"])
+    p.pair("TC syncs missed", f["link_health_at_second_assessment"].get("tc_syncs_missed", "not recorded by this baseline"))
     p.pair("Full parsed post-clear S3", a["s3_coverage"]["post_clear_source"]["status"])
     modes = [m for w in d["windows"] for m in w["post_fault_core_mode_labels"]]
     if modes and all(m == "SAFE" for m in modes):

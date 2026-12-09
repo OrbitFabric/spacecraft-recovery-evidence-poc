@@ -100,13 +100,17 @@ def admit_release_guard(receipt_path, result_path, artifact_path):
     from r105_binding_consumer import read_json, sha256
     r = read_json(receipt_path)
     require(r.get('decision') == 'GUARDED_EXECUTION_PASS' and r.get('returncode') == 0 and
-            r.get('operation') == 'existing_target_bindings' and r.get('supported_lane') == 'g1' and
+            r.get('operation') == 'existing_target_bindings' and
+            (r.get('supported_lane') == 'g1' or r.get('poc_lane') == 'g1-svf14-delta') and
             r.get('oracle_archive_sha256') == '5b0361cea7b850655fb86955f840bc9f58c7ab3ffe1422be1bf4e8159eae421e' and
             r.get('guard_sha256') == 'b37141f691b296d6771a85774ac7ef07bbef6b54f68bed568af357c92ff6cc0b',
-            'missing current successful supported G1 guarded operation')
+            'missing current successful G1 guarded operation')
     require(r.get('wheel_sha256') == '020149135c96bc0eb063095dd128d7378cb301b8e1bc7fee81ef76a4af5c0695' and
             r.get('descriptor_sha256') == '254d2a7dbc85178f8e6c64da113bf2a5c14f5a96bea1234f72a26a8b3754a7af',
             'guard receipt is not for the published v0.1.2 product identity')
     require(r.get('binding_sha256') == sha256(artifact_path) and r.get('result_sha256') == sha256(result_path),
             'guard output bytes differ from reader input')
+    if r.get('poc_lane') is not None:
+        from g1_svf14_contract import check_delta_receipt
+        check_delta_receipt(r, artifact_path, result_path)
     return r
