@@ -1,0 +1,39 @@
+{
+  "build_contract": {
+    "OBSW_BUILD_SIM": "ON",
+    "OBSW_BUILD_TESTS": "OFF",
+    "binary_target": "obsw_sim",
+    "build_type": "Release",
+    "cmake_generator": "Ninja",
+    "source_subdir": "upstream/openobsw",
+    "uses_isolated_python": true
+  },
+  "cmake_cache": {
+    "path_from_work": "build/openobsw/CMakeCache.txt",
+    "sha256": "0ed6e907473eda0bfb63f5c99692156e2966521c3caeb1a4bc95249fedab48e1"
+  },
+  "generated_at_utc": "2026-12-09T15:10:56.210465+00:00",
+  "kind": "g1.reader_local_build_record",
+  "python_dependencies": {
+    "path_from_work": "python-dependencies.lock.txt",
+    "sha256": "d08260b3103af113f0f7042a0610ea39f3e734261ca281bce22e5faf185ae860"
+  },
+  "schema_version": 1,
+  "scope": "local-build equality check; no authenticity, independent producer custody or flight qualification",
+  "simulator": {
+    "path_from_work": "upstream/opensvf/bin/obsw_sim",
+    "sha256": "4672bdc9473d6097b6a7dfba4085992b4013b6e99b84f4f1e97c628ef662ba7b",
+    "size_bytes": 57928
+  },
+  "source_revisions": {
+    "openobsw": "a4c56715cbf57e34d7812b71a4d5f32cf9285b18",
+    "opensvf": "2379d071fd54e00a84397151f94fddbedb50d3a5"
+  },
+  "toolchain": {
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "cmake": "cmake version 3.28.3",
+    "ninja": "1.11.1",
+    "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+  }
+}

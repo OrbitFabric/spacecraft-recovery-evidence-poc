@@ -1,0 +1,115 @@
+{
+  "kind": "g1.review_receipt_projection",
+  "receipts": {
+    "acquisition.json": {
+      "omitted_fields": [
+        "descriptor_path",
+        "wheel_path"
+      ],
+      "original_sha256": "def9328b1e199b7b44ada9fa7bb26eb583e841ca723d4b74e01d2161f32f1ceb",
+      "retained_fields": {
+        "catalog_commit": "40fd0ada2019d5eb4a23985b2264708ec676ae91",
+        "catalog_sha256": "d6ee42925d819bb4cb39962710a15cb40ee32ae7d4cf04e33e0d8c1e596e6003",
+        "descriptor_sha256": "254d2a7dbc85178f8e6c64da113bf2a5c14f5a96bea1234f72a26a8b3754a7af",
+        "lock_sha256": "a82d9c4860983ea17e94aac78c95841bb4e680886e430d99e7630d1a8fac5651",
+        "provider_immutable": true,
+        "provider_release_ref": "v0.1.2",
+        "provider_repository": "OrbitFabric/orbitfabric-openobsw-opensvf-adapter",
+        "release_version": "0.1.2",
+        "source_coordinate": {
+          "authority": "github.com/OrbitFabric",
+          "name": "openobsw-opensvf",
+          "publisher": "orbitfabric"
+        },
+        "wheel_sha256": "020149135c96bc0eb063095dd128d7378cb301b8e1bc7fee81ef76a4af5c0695"
+      }
+    },
+    "guard-receipt.json": {
+      "input_sha256_runtime_relative_projection": {
+        "native/upstream/openobsw/srdb/data/events.yaml": "8ccfcc69a1cec3ceb3c933c2e8942e5bee09e91e245ffc02d58c81fc8f0ac6fd",
+        "native/upstream/openobsw/srdb/data/hk_sets.yaml": "de630e4bd908018f5b18d52888f97f7cf03b1508d6d0dae80088a0b8ec565dc5",
+        "native/upstream/openobsw/srdb/data/parameters.yaml": "6cad7da2748e5bcbf755d1123c476f73187e54c73bec24d7995850c61b00de68",
+        "oracle/R108C31B_SEMANTIC_ORACLE/reference/g1/core/entity_index.json": "147a3c9e847a621947fe9bd6a6c15d30377ca48fba782d576276a28668312fa6",
+        "oracle/R108C31B_SEMANTIC_ORACLE/reference/g1/core/integration_input_manifest.json": "8446cf0c11e858e1ca993bce0ac087f4deaacf244cbec16a15643ea7fc77269e",
+        "oracle/R108C31B_SEMANTIC_ORACLE/reference/g1/core/lint_report.json": "fed592e465e6255d4d881eaf16bc3978b06363635d987773eec77e7f5c407114",
+        "oracle/R108C31B_SEMANTIC_ORACLE/reference/g1/core/mission_snapshot.json": "382726fbea2499949309c77a5736a891973f10aab63e9c784148183622cf6f2f",
+        "oracle/R108C31B_SEMANTIC_ORACLE/reference/g1/core/model_summary.json": "0ecd7f016cb1f02eb6723351aef173bc672152757a3119e368543a1e675e7737",
+        "oracle/R108C31B_SEMANTIC_ORACLE/reference/g1/core/relationship_manifest.json": "f3756a19d82835fd3575bc968789004c0e80d9673d15a76a61bd8eb054659776",
+        "oracle/R108C31B_SEMANTIC_ORACLE/reference/g1/profile-v03.yaml": "1c7aadd61f04dd0dbab0f56f4c9fb85bf020362ede6c0dbcd20e548c565e2c42"
+      },
+      "omitted_fields": [
+        "argv",
+        "output",
+        "input_sha256"
+      ],
+      "original_sha256": "0907a445a9c654e03c5d3da64a7ea9a46492dfef94a9e4eb8dbc9b2e691a22e1",
+      "retained_fields": {
+        "binding_sha256": "43496cc938be5bf1f344b225259f254d07d1b6084d1b46cec7bc254ae56e63a0",
+        "decision": "GUARDED_EXECUTION_PASS",
+        "descriptor_sha256": "254d2a7dbc85178f8e6c64da113bf2a5c14f5a96bea1234f72a26a8b3754a7af",
+        "guard_sha256": "b37141f691b296d6771a85774ac7ef07bbef6b54f68bed568af357c92ff6cc0b",
+        "instance_id": "384a034dcba74f4a91d7ba3257dd402b",
+        "manifest_sha256": "d5922de689c448fc5e24d5d427adcb89a3ab2db242fbc2ee8c782b496af51d6a",
+        "operation": "existing_target_bindings",
+        "oracle_archive_sha256": "5b0361cea7b850655fb86955f840bc9f58c7ab3ffe1422be1bf4e8159eae421e",
+        "result_sha256": "bbb137fc2c0be6cfadf528d830dd599594efa56d4e41dea3d788151f02065e6c",
+        "returncode": 0,
+        "runner_sha256": "c299bfa997941e41a735df447b97f2438c3401b3dddb96d39bd35b3968410353",
+        "semantic_oracle": {
+          "behavioral": "HISTORICAL_OFFLINE_REPLAY_ONLY",
+          "binding_count": 4,
+          "binding_sha256": "43496cc938be5bf1f344b225259f254d07d1b6084d1b46cec7bc254ae56e63a0",
+          "decision": "SEMANTIC_ORACLE_PASS",
+          "lane": "g1",
+          "operation_sha256": "b91761a19879b80f41d6b031ed837ec2d7af94b4eeb950e4b0576cbb379d8ef5",
+          "profile_sha256": "1c7aadd61f04dd0dbab0f56f4c9fb85bf020362ede6c0dbcd20e548c565e2c42",
+          "reference_files": 34,
+          "reference_seal_sha256": "88860a482c4b382f96505d753f92230644cf2c4fd99a56e1d7a27a63ae63b0fb",
+          "resolver_sha256": "e71a72285e8db0dbe8b6e5d41283137c8db086caf028572a8fa0b005158552cd",
+          "result_sha256": "bbb137fc2c0be6cfadf528d830dd599594efa56d4e41dea3d788151f02065e6c",
+          "schema_sha256": "723d55b2cf82137c2fb1a172aa71418b5149e2a0e8435e2c797d7e4096467ba8",
+          "scope": "semantic comparison only; not invocation, installation or native qualification",
+          "wheel_sha256": "020149135c96bc0eb063095dd128d7378cb301b8e1bc7fee81ef76a4af5c0695"
+        },
+        "supported_lane": "g1",
+        "supported_path": "tools/guarded_execution/supported_runner.py",
+        "wheel_sha256": "020149135c96bc0eb063095dd128d7378cb301b8e1bc7fee81ef76a4af5c0695"
+      }
+    },
+    "install.json": {
+      "omitted_fields": [
+        "execution_argv_prefix",
+        "install_root",
+        "manifest_path",
+        "release_descriptor_path"
+      ],
+      "original_sha256": "ef2b112dcbdbb8bc0ed1c51cac1cedbe170ce8efd184b012fcef5a66812316bf",
+      "retained_fields": {
+        "acceptance_policy": "development-explicit-source",
+        "acceptance_warnings": [
+          "closed_release_immutability_unknown",
+          "publisher_namespace_binding_unknown",
+          "publication_authentication_unknown",
+          "source_build_provenance_unknown",
+          "signature_attestation_verification_unknown",
+          "orbitfabric_conformance_unknown",
+          "policy_freshness_unknown"
+        ],
+        "artifact_id": "python-wheel",
+        "artifact_sha256": "020149135c96bc0eb063095dd128d7378cb301b8e1bc7fee81ef76a4af5c0695",
+        "backend_id": "python-wheel-managed-env",
+        "instance_id": "384a034dcba74f4a91d7ba3257dd402b",
+        "manifest_sha256": "d5922de689c448fc5e24d5d427adcb89a3ab2db242fbc2ee8c782b496af51d6a",
+        "release_descriptor_sha256": "254d2a7dbc85178f8e6c64da113bf2a5c14f5a96bea1234f72a26a8b3754a7af",
+        "release_version": "0.1.2",
+        "source_coordinate": {
+          "authority": "github.com/OrbitFabric",
+          "name": "openobsw-opensvf",
+          "publisher": "orbitfabric"
+        }
+      }
+    }
+  },
+  "scope": "Derived review excerpts, not original receipts or executable admission inputs. Absolute workstation paths omitted; input digest keys made runtime-relative. Original digest links are retained without rewriting.",
+  "source_archive_sha256": "058a6af256982127fcf0542bfbc8072b9913b53d0a3a5c82dea847a8f982ebd7"
+}

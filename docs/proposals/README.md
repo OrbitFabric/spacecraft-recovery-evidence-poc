@@ -20,4 +20,4 @@ Verify the original files against the hashes above. They are retained for histor
 - [G1 TM observability](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/3) qualifies the `add_tm_listener` path and HK/event decoding.
 - [G1 recovery criteria](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/4) defines independent assessment semantics.
 
-A later approved revision should be committed as a **new, versioned document**, preserving these historical discussion drafts. Licensing and attribution conventions remain subject to joint agreement.
+For the current experimental status, see the [G1 guide](../../experiments/g1/README.md) on the [review branch](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/feature/g1-thermal-evidence-cplus-review). A later approved revision should be committed as a **new, versioned document**, preserving these historical discussion drafts. Licensing and attribution conventions remain subject to joint agreement.
