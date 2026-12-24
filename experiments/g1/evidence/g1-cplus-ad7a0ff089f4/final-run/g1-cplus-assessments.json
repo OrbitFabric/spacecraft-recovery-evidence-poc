@@ -1,0 +1,378 @@
+{
+  "assessment_intervals": {
+    "first": [
+      5.0,
+      10.0
+    ],
+    "second": [
+      11.0,
+      16.0
+    ],
+    "second_offset_from_clear_s": 6.0
+  },
+  "bounded_conclusion": "Only thermal five-second assessment; RC-03 partial, RC-04 not demonstrated",
+  "core": {
+    "core_input_set_sha256": "578f6f8a0d390ac77d4d318ebc8343dab2487d565dde15af1ed395fcc7a5439b",
+    "core_version": "1.3.0",
+    "entity_binding": {
+      "events:obc.safe_entry": {
+        "observation": {
+          "event_aux_types": [],
+          "event_id": 2,
+          "safe_trigger": false,
+          "service": 5,
+          "severity": "HIGH",
+          "subservice": 4
+        },
+        "target": {
+          "domain": "event",
+          "id": 2,
+          "name": "safe_mode_entry"
+        }
+      },
+      "events:obc.thermal_hard_limit": {
+        "observation": {
+          "event_aux_types": [
+            "float32"
+          ],
+          "event_id": 81,
+          "safe_trigger": true,
+          "service": 5,
+          "severity": "HIGH",
+          "subservice": 4
+        },
+        "target": {
+          "domain": "event",
+          "id": 81,
+          "name": "temperature_hard_limit"
+        }
+      },
+      "telemetry:obc.mode": {
+        "observation": {
+          "app_data_value_offset": 1,
+          "byte_order": "big",
+          "core_enum_to_native": {
+            "NOMINAL": 2,
+            "SAFE": 1
+          },
+          "hk_sid": 3,
+          "raw_type": "uint8",
+          "service": 3,
+          "subservice": 25,
+          "width_bytes": 1
+        },
+        "target": {
+          "domain": "parameter",
+          "hk_sid": 3,
+          "id": 16385,
+          "name": "obc_mode"
+        }
+      },
+      "telemetry:obc.temperature_raw": {
+        "observation": {
+          "app_data_value_offset": 1,
+          "byte_order": "big",
+          "fault_check": {
+            "emits_event": "obc.thermal_hard_limit",
+            "id": "obc.thermal_high_fault",
+            "operator": ">"
+          },
+          "hk_sid": 1,
+          "limit_binding": {
+            "core_key": "critical_high",
+            "native_engineering": 85.0,
+            "native_key": "hard_high",
+            "raw": 1250.0
+          },
+          "native_engineering_offset": -40.0,
+          "native_engineering_slope": 0.1,
+          "native_engineering_unit": "degC",
+          "raw_type": "int16",
+          "service": 3,
+          "source_unit": "raw_count",
+          "subservice": 25,
+          "width_bytes": 2
+        },
+        "target": {
+          "domain": "parameter",
+          "hk_sid": 1,
+          "id": 1,
+          "name": "obc_temperature"
+        }
+      }
+    },
+    "mission": {
+      "id": "safe_thermal_evidence_demo",
+      "model_version": "0.1.0"
+    }
+  },
+  "evaluator": "experimental-v0.4 (frozen)",
+  "experiment": "G1_CPLUS_CONTINUOUS_SIL",
+  "first": {
+    "criteria": {
+      "capture_coverage": {
+        "reason": "required samples or link continuity missing",
+        "state": "UNKNOWN"
+      },
+      "safe_entry": {
+        "reason": "S5 hard-limit, S5 SAFE-entry and fault-phase HK3",
+        "state": "SATISFIED"
+      },
+      "safe_mode_observation": {
+        "reason": "HK3 SAFE sampled throughout window; S5 stream admitted intact",
+        "state": "SATISFIED"
+      },
+      "thermal_clearance": {
+        "reason": "no persistent high sample, but clearance coverage or link continuity insufficient",
+        "state": "UNKNOWN"
+      }
+    },
+    "observed": {
+      "hard_limit_event_count": 1,
+      "post_hk1_coverage_5s": false,
+      "post_hk1_raw": [
+        650,
+        650
+      ],
+      "post_hk3_coverage_5s": true,
+      "post_hk3_modes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "required_observation_coverage_5s": false,
+      "safe_entry_event_count": 1,
+      "source_link_zero_faults": true
+    },
+    "verdict": "INDETERMINATE"
+  },
+  "first_verdict_unchanged": true,
+  "live_binding_artifact_sha256": "43496cc938be5bf1f344b225259f254d07d1b6084d1b46cec7bc254ae56e63a0",
+  "not_claimed": [
+    "full spacecraft readiness",
+    "SAFE->NOMINAL authorization",
+    "historical telemetry reconstruction",
+    "authenticated producer custody",
+    "physical telemetry drop"
+  ],
+  "observation_request": {
+    "action_scope": "isolated host-SIL read-only TC(20,3), then passive fresh observation; no state-changing TC",
+    "core_entity": "telemetry:obc.temperature_raw",
+    "fresh_window_s": 5.0,
+    "kind": "g1.story_local_observation_request",
+    "native_observation": "TM(3,25) HK1; verify HK3 SAFE in same new window",
+    "native_response": {
+      "acceptance_packet_index": 70,
+      "completion_packet_index": 72,
+      "correlation_basis": "S1 exact request ID; S20 parameter ID in isolated single-request interval",
+      "limitations": "Stored onboard parameter, not independent fresh sensor measurement; no mode change requested.",
+      "raw_value_held": 650,
+      "report_packet_index": 71,
+      "tc": {
+        "apid": 16,
+        "packet_id": 6160,
+        "parameter_id": 1,
+        "sequence_count": 3,
+        "service": 20,
+        "subservice": 3
+      }
+    },
+    "policy_owner": "PoC experimental-v0.4; not OrbitFabric Core",
+    "reason": "insufficient first-window HK1 coverage (not a producer TM-drop claim)",
+    "request_interval": {
+      "end_sim_time_s": 11.0,
+      "original_packet_indices": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "start_sim_time_s": 10.0
+    },
+    "requested_at_sim_time_s": 10.0,
+    "required_hk1": 5,
+    "required_hk3": 5,
+    "s3_coverage": {
+      "ambiguous_transitions": [],
+      "context": "pinned G1 host-SIL TM(3,25) APID 0x103",
+      "first_count": 30,
+      "gaps": [
+        {
+          "missing_counts": [
+            45
+          ],
+          "next_count": 46,
+          "next_packet_index": 55,
+          "previous_count": 44,
+          "previous_packet_index": 53
+        },
+        {
+          "missing_counts": [
+            51
+          ],
+          "next_count": 52,
+          "next_packet_index": 61,
+          "previous_count": 50,
+          "previous_packet_index": 59
+        },
+        {
+          "missing_counts": [
+            57
+          ],
+          "next_count": 58,
+          "next_packet_index": 67,
+          "previous_count": 56,
+          "previous_packet_index": 65
+        }
+      ],
+      "last_count": 60,
+      "limitations": "Interior parsed-TM continuity only; assumes one counter context and no unseen full wrap/reset. No cause or boundary completeness inferred.",
+      "missing_counts": [
+        45,
+        51,
+        57
+      ],
+      "observed_count": 28,
+      "status": "GAPS_OBSERVED"
+    },
+    "source_assessment_sha256": "20359e0bd95a65803da02e551fdb95d431cdfddfae055adab48401038608a1f2",
+    "source_core_input_set_sha256": "578f6f8a0d390ac77d4d318ebc8343dab2487d565dde15af1ed395fcc7a5439b",
+    "source_verdict": "INDETERMINATE",
+    "window_rule": "new independent window; no backfill of earlier absent TM"
+  },
+  "post_clear_s5": {
+    "limitations": "No contradictory observed event; not raw-wire completeness or spacecraft readiness.",
+    "observed_events": [],
+    "scope": "full parsed S5 from fault clear through final window"
+  },
+  "run_id": "g1-cplus-ad7a0ff089f4",
+  "s3_coverage": {
+    "first_retained": {
+      "ambiguous_transitions": [],
+      "context": "pinned G1 host-SIL TM(3,25) APID 0x103",
+      "first_count": 30,
+      "gaps": [
+        {
+          "missing_counts": [
+            45
+          ],
+          "next_count": 46,
+          "next_packet_index": 55,
+          "previous_count": 44,
+          "previous_packet_index": 53
+        },
+        {
+          "missing_counts": [
+            51
+          ],
+          "next_count": 52,
+          "next_packet_index": 61,
+          "previous_count": 50,
+          "previous_packet_index": 59
+        },
+        {
+          "missing_counts": [
+            57
+          ],
+          "next_count": 58,
+          "next_packet_index": 67,
+          "previous_count": 56,
+          "previous_packet_index": 65
+        }
+      ],
+      "last_count": 60,
+      "limitations": "Interior parsed-TM continuity only; assumes one counter context and no unseen full wrap/reset. No cause or boundary completeness inferred.",
+      "missing_counts": [
+        45,
+        51,
+        57
+      ],
+      "observed_count": 28,
+      "status": "GAPS_OBSERVED"
+    },
+    "first_source": {
+      "ambiguous_transitions": [],
+      "context": "pinned G1 host-SIL TM(3,25) APID 0x103",
+      "first_count": 30,
+      "gaps": [],
+      "last_count": 60,
+      "limitations": "Interior parsed-TM continuity only; assumes one counter context and no unseen full wrap/reset. No cause or boundary completeness inferred.",
+      "missing_counts": [],
+      "observed_count": 31,
+      "status": "CONTIGUOUS_OBSERVED_SPAN"
+    },
+    "post_clear_source": {
+      "ambiguous_transitions": [],
+      "context": "pinned G1 host-SIL TM(3,25) APID 0x103",
+      "first_count": 30,
+      "gaps": [],
+      "last_count": 97,
+      "limitations": "Interior parsed-TM continuity only; assumes one counter context and no unseen full wrap/reset. No cause or boundary completeness inferred.",
+      "missing_counts": [],
+      "observed_count": 68,
+      "status": "CONTIGUOUS_OBSERVED_SPAN"
+    },
+    "second_fresh": {
+      "ambiguous_transitions": [],
+      "context": "pinned G1 host-SIL TM(3,25) APID 0x103",
+      "first_count": 67,
+      "gaps": [],
+      "last_count": 97,
+      "limitations": "Interior parsed-TM continuity only; assumes one counter context and no unseen full wrap/reset. No cause or boundary completeness inferred.",
+      "missing_counts": [],
+      "observed_count": 31,
+      "status": "CONTIGUOUS_OBSERVED_SPAN"
+    }
+  },
+  "second": {
+    "criteria": {
+      "capture_coverage": {
+        "reason": "required HK1/HK3 windows covered and link reports no faults",
+        "state": "SATISFIED"
+      },
+      "safe_entry": {
+        "reason": "S5 hard-limit, S5 SAFE-entry and fault-phase HK3",
+        "state": "SATISFIED"
+      },
+      "safe_mode_observation": {
+        "reason": "HK3 SAFE sampled throughout window; S5 stream admitted intact",
+        "state": "SATISFIED"
+      },
+      "thermal_clearance": {
+        "reason": "HK1 below limit with 5 s sampled coverage",
+        "state": "SATISFIED"
+      }
+    },
+    "observed": {
+      "hard_limit_event_count": 1,
+      "post_hk1_coverage_5s": true,
+      "post_hk1_raw": [
+        650,
+        650,
+        650,
+        650,
+        650
+      ],
+      "post_hk3_coverage_5s": true,
+      "post_hk3_modes": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "required_observation_coverage_5s": true,
+      "safe_entry_event_count": 1,
+      "source_link_zero_faults": true
+    },
+    "verdict": "ADMISSIBLE"
+  },
+  "status": "LOCAL_EXECUTED_CANDIDATE"
+}

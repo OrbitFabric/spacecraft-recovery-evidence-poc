@@ -1,0 +1,21 @@
+{
+  "files": {
+    "cli-live.txt": {
+      "derived_sha256": "eeea7d7d569528bd3f56b6cb046cb525bf22e5d9289a7dbe504c002a4a407fba",
+      "original_sha256": "2200a2e09a8bf7e078e08689a79d03a6c7aa1c2db0084479231784920bd4d173",
+      "transformation": "absolute workspace prefix replaced with <workspace>"
+    },
+    "cli-replay.txt": {
+      "derived_sha256": "56fb3765d691964ea902c13c7cab328493836d70015a2ba08e827aff313200fd",
+      "original_sha256": "33e2d7ffc93826225658d65ea40c77ba2a3a4116fabea093e20041c6f282b1ce",
+      "transformation": "absolute workspace prefix replaced with <workspace>"
+    },
+    "python-dependencies.redacted.txt": {
+      "derived_sha256": "5e864202c51d45797544b7d49f4dadf1b446cc2d8263679d50329b9af5506e0b",
+      "original_sha256": "d08260b3103af113f0f7042a0610ea39f3e734261ca281bce22e5faf185ae860",
+      "transformation": "absolute workspace prefix replaced with <workspace>"
+    }
+  },
+  "scope": "Path-redacted derivatives only. Original receipt, transcript and package-inventory bytes remain in the private review archive. Redacted files are not original admission inputs.",
+  "source_archive_sha256": "310c4f3790fa2d8269d2355403b36248f826750f30aa873db0b6c951f1c00fad"
+}
