@@ -2,11 +2,19 @@
 
 ### What evidence do we actually need before allowing spacecraft mission operations to resume?
 
-A joint engineering proof of concept exploring the boundary between **spacecraft behavior**, **verification evidence**, and **mission-level assessment**.
+> **The proof-of-concept phase concluded on 24 December 2026.** The findings are published in OrbitFabric Reference Mission as Engineering Story R4.
 
-This is an open, collaborative investigation involving [OrbitFabric](https://github.com/OrbitFabric), [openOBSW](https://github.com/lipofefeyt/openobsw), and [openSVF](https://github.com/lipofefeyt/opensvf). The engineering question comes first; the technologies are here to help us answer it.
+- [Read the Engineering Story · SAFE Is Not Ready](https://github.com/OrbitFabric/orbitfabric-reference-mission/blob/main/docs/engineering-stories/r4-safe-is-not-ready/index.md) to see why identical spacecraft behavior can lead to different assessments.
+- [Reproduce the experiment · R4 Reference Project](https://github.com/OrbitFabric/orbitfabric-reference-mission/blob/main/engineering-stories/04-safe-is-not-ready/reference-project/README.md) for the pinned source revision, setup and run instructions.
+- [Explore the Technical Deep Dive](https://github.com/OrbitFabric/orbitfabric-reference-mission/blob/main/docs/engineering-stories/r4-safe-is-not-ready/technical-deep-dive.md) for the telemetry, assessment rules and evidence limits.
 
-> **Current disposition (2026-12-24):** The bounded G1 host-SIL experiment and its OpenSVF v1.4.0 C+ re-observation are consolidated in [merged PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6). Gonçalo Dessin das Graças, maintainer of OpenOBSW and OpenSVF, completed his source-level and article review and confirmed the material is ready to publish. The 9 December native run and CLI replay passed locally; an independent rerun of that complete campaign is **not** claimed. The proposed general Evidence Bundle and expanded recovery criteria remain open design questions. A bounded thermal `ADMISSIBLE` verdict is never authorization to resume spacecraft operations.
+This repository preserves the executable G1 experiment, recorded observations and review history behind R4. The Reference Project points back here for the exact source and evidence used in the story.
+
+## Experiment and review record
+
+[OrbitFabric](https://github.com/OrbitFabric), [OpenOBSW](https://github.com/lipofefeyt/openobsw) and [OpenSVF](https://github.com/lipofefeyt/opensvf) collaborated on the host-SIL experiment and C+ re-observation consolidated in [PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6). Gonçalo Dessin das Graças, maintainer of OpenOBSW and OpenSVF, reviewed the source and article and confirmed readiness for publication. [PR #7](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/7) records that review.
+
+The 9 December native run and CLI replay passed locally. Independent reproduction of that complete campaign remains unverified. A thermal `ADMISSIBLE` verdict alone never authorizes the resumption of spacecraft operations.
 
 > **Historical status (2026-12-03):** The first C+ execution used the released adapter v0.1.2, OpenOBSW v0.20 and OpenSVF v1.3.0. Original evidence and its earlier review status remain preserved in the versioned record.
 
@@ -18,7 +26,7 @@ A spacecraft enters SAFE after an anomaly. Later, the triggering condition appea
 
 **Is that sufficient to justify resuming operations?**
 
-We want to distinguish four questions:
+The experiment distinguished four questions.
 
 1. **Behavior:** What actually happened in the onboard software?
 2. **Observation:** What did the verification system capture?
@@ -70,13 +78,13 @@ See [G0 source and CI reconciliation](docs/gates/g0-source-baseline-20261120.md)
 
 ## G1: consolidated adapter-bound reference experiment
 
-Start with the [Reference Project guide](experiments/g1/README.md). The [reader guide](experiments/g1/reader/README.md) documents the exact released adapter, dependencies, preparation and execution. From the repository root:
+The [G1 experiment guide](experiments/g1/README.md) describes the implementation preserved here. The [reader guide](experiments/g1/reader/README.md) documents the exact released adapter, dependencies, preparation and execution. From the repository root:
 
 ```bash
 ./experiments/g1/run.sh
 ```
 
-The public-facing live entry point passed end to end from a fresh checkout on December 9, 2026, followed by read-only replay. Independent reproduction remains invited.
+The public-facing live entry point passed end to end from a fresh checkout on December 9, 2026, followed by read-only replay. Use the R4 Reference Project above to reproduce the pinned run.
 
 | Experiment | Observation boundary | Bounded thermal assessment |
 | --- | --- | --- |
@@ -104,9 +112,9 @@ The [November 26 handoff](docs/experiments/g1-engineering-handoff-20261126.md), 
 
 This is the original investigation plan, not a current completion register. G0 source feasibility and the bounded G1 reference experiment have been reviewed for publication; the proposed general G1 Evidence Bundle and downstream gates are **not** thereby approved or completed. Gate completion remains evidence-based. An identified blocker can be a valid G0 finding; it is **not** proof that later experiments work.
 
-## Current working threads
+## Historical decisions and open design questions
 
-The original G0 questions are preserved as historical context. These issues now track the source-backed baseline and the open G1 contract questions:
+Issue #1 records the G0 baseline. Issues #2–#4 retain broader design questions outside the completed PoC. The experiment establishes neither a reusable Evidence Bundle specification nor a general recovery policy.
 
 1. [G0 · Source audit and upstream blockers (closed)](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/1)
 2. [G1 · Minimal Evidence Bundle v0.1](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/issues/2)
@@ -115,7 +123,7 @@ The original G0 questions are preserved as historical context. These issues now 
 
 The [initial concept note and experimental design proposal](docs/proposals/README.md) are **historical discussion drafts**, not approved results. The index provides exact PDF fingerprints and historical provenance. Please review the issues against current source revisions before treating a design assumption as an implementation requirement.
 
-## Working rules
+## Collaboration principles used in the PoC
 
 - **Joint design and mutual review.** Decisions affecting the shared boundary are made in the open, with both sides able to challenge them.
 - **Evidence before claims.** Distinguish demonstrated source behavior, tested runtime behavior, interpretations, and unverified hypotheses.
@@ -123,8 +131,6 @@ The [initial concept note and experimental design proposal](docs/proposals/READM
 - **No silent scope expansion.** Upstream modifications stay in their respective projects and follow their maintainers' review processes.
 - **No automatic resumption.** The assessment is a bounded experimental conclusion, not an operational flight-authority command.
 - **No private project dependencies.** This public PoC is independent of internal planning repositories and employer materials.
-
-The preferred editorial venue for the eventual Engineering Story is [OrbitFabric Reference Mission](https://github.com/OrbitFabric/orbitfabric-reference-mission), with reciprocal attribution and the freedom to present or reference the results from openOBSW/openSVF channels. Publication content will be jointly reviewed.
 
 ## Related projects
 
@@ -136,10 +142,8 @@ The preferred editorial venue for the eventual Engineering Story is [OrbitFabric
 
 ## Collaboration and licensing
 
-This repository is being established as a **shared PoC workspace**. The initial concept note and experimental design proposal are discussion drafts; their agreed revisions and technical decisions will be recorded here.
-
 This repository adopts the **[Apache License, Version 2.0](LICENSE)** for project-owned material. This is aligned with [OrbitFabric](https://github.com/OrbitFabric/orbitfabric) and [openSVF](https://github.com/lipofefeyt/opensvf) and supports collaborative, reusable PoC code with explicit licensing terms.
 
 The historical discussion drafts in [`docs/proposals/`](docs/proposals/README.md) remain unmodified and retain their attribution and provenance; this license does not transfer third-party copyright or override any separately stated rights. Third-party code must keep its applicable license and notices. Decisions on contribution boundaries and upstreaming remain subject to joint review.
 
-Use issues and PRs for design questions, upstream dependency tracking and evidence-contract proposals. A license choice does **not** by itself approve an implementation, establish an Evidence Bundle contract or authorize a recovery conclusion.
+A license choice does **not** by itself approve an implementation, establish an Evidence Bundle contract or authorize a recovery conclusion.
