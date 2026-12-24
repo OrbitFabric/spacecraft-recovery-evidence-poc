@@ -2,7 +2,9 @@
 
 A reproducible engineering investigation of the difference between spacecraft behavior and the evidence available to assess it.
 
-**Status (2026-12-03):** consolidated adapter-bound host-SIL experiment passed locally, run `g1-cplus-ad7a0ff089f4`. Independent reproduction, joint G1 acceptance and publication remain pending. The assessment is limited to the specified thermal observation window, not spacecraft recovery authorization.
+**Current disposition (2026-12-24):** The bounded G1 experiment and C+ re-observation were consolidated through [merged PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6). Gonçalo Dessin das Graças completed source-level and article review, confirming readiness for publication. The 9 December OpenSVF v1.4.0 live run and replay passed locally; independent reproduction of the complete C+ campaign is not claimed. A bounded assessment is not spacecraft recovery authorization.
+
+**Historical status (2026-12-03):** the original C+ local run `g1-cplus-ad7a0ff089f4` was recorded on OpenSVF v1.3.0; its original review evidence and status remain preserved in their pinned revision.
 
 **Review update (2026-12-09):** [C+ rerun `g1-cplus-db3c1d041d16`](evidence/g1-cplus-db3c1d041d16/README.md) passed locally on openSVF v1.4.0 with openOBSW v0.20 and the identical Release binary. The four recorded `tc_syncs_missed` counters are zero. The December 3 evidence remains unchanged and is reproducible from its [original reader revision](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/tree/b091f25a233ce2ecb750a8dd7b7f8820bf755e56/experiments/g1).
 
@@ -71,4 +73,4 @@ The model declares a fault above 1250 raw; the assessment requires values strict
 
 The earlier November 26 experiment used a PoC-local binding and a passive request, with windows 5-10 s and 10-15 s. Its [engineering handoff](../../docs/experiments/g1-engineering-handoff-20261126.md) and [historical transcript](../../docs/experiments/g1-local-replay-observation-log-20261126.md) remain available for provenance. They must not be interpreted as the December 3 adapter-bound execution. For the original PoC-local reproduction commands, consult the [historical G1 guide at its preserved source revision](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/blob/8766d25f6453a420bc059b32620cd927a949059b/experiments/g1/README.md).
 
-Review remains open in [PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6). The [initial design proposals](../../docs/proposals/README.md) are historical discussion material, not accepted recovery specifications.
+The [G1 implementation and review PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6) has been merged. The [initial design proposals](../../docs/proposals/README.md) remain historical discussion material, not accepted recovery specifications. General evidence-interface and recovery-policy questions remain open in issues #2-#4.
