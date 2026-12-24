@@ -6,7 +6,9 @@ A joint engineering proof of concept exploring the boundary between **spacecraft
 
 This is an open, collaborative investigation involving [OrbitFabric](https://github.com/OrbitFabric), [openOBSW](https://github.com/lipofefeyt/openobsw), and [openSVF](https://github.com/lipofefeyt/opensvf). The engineering question comes first; the technologies are here to help us answer it.
 
-> **Status (2026-12-03):** G0 source feasibility is closed. The G1 consolidated adapter-bound host-SIL experiment passed locally (run `g1-cplus-ad7a0ff089f4`), using the released adapter v0.1.2, openOBSW v0.20 and openSVF v1.3.0. Original review evidence is included. Independent reproduction, joint G1 acceptance and publication remain pending. A bounded thermal `ADMISSIBLE` verdict is not authorization to resume operations.
+> **Current disposition (2026-12-24):** The bounded G1 host-SIL experiment and its OpenSVF v1.4.0 C+ re-observation are consolidated in [merged PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6). Gonçalo Dessin das Graças, maintainer of OpenOBSW and OpenSVF, completed his source-level and article review and confirmed the material is ready to publish. The 9 December native run and CLI replay passed locally; an independent rerun of that complete campaign is **not** claimed. The proposed general Evidence Bundle and expanded recovery criteria remain open design questions. A bounded thermal `ADMISSIBLE` verdict is never authorization to resume spacecraft operations.
+
+> **Historical status (2026-12-03):** The first C+ execution used the released adapter v0.1.2, OpenOBSW v0.20 and OpenSVF v1.3.0. Original evidence and its earlier review status remain preserved in the versioned record.
 
 **Review update (2026-12-09):** the [new C+ run](experiments/g1/evidence/g1-cplus-db3c1d041d16/README.md) passed locally through the public CLI from a clean checkout, using openSVF v1.4.0, unchanged openOBSW v0.20 and the released adapter v0.1.2. All four recorded TC-sync counters are zero. The December 3 result and original evidence remain unchanged.
 
@@ -35,7 +37,7 @@ The original A/B/C design uses one thermal anomaly with controlled variations of
 | **B · Thermal clearance contradicted** | Fault persists or recurs | Sufficient and valid | **NOT ADMISSIBLE** |
 | **C · Evidence gap** | Same underlying execution as A | Critical observation or continuity is missing | **INDETERMINATE** |
 
-These are **story-local bounded recovery-assessment categories**, not native openSVF campaign verdicts. Local executions have produced candidate results, documented below and **pending independent G1 review**.
+These are **story-local bounded recovery-assessment categories**, not native OpenSVF campaign verdicts. The retained local runs and final maintainer review support publication of this bounded experiment; they do not establish independently repeated C+ execution or a general recovery policy.
 
 **A versus C is the decisive comparison:** identical underlying recovery behavior can justify different conclusions when the quality of available evidence changes.
 
@@ -50,7 +52,7 @@ Malformed or unverifiable evidence must be **rejected at the input-validation bo
 | **PoC-local evaluator and reader** | Evidence admission, bounded thermal assessment, further-observation request, orchestration and supplemental checks |
 | **OrbitFabric Core and adapter** | Core-owned mission semantics and explicit read-only bindings to existing native SRDB definitions; no recovery-policy ownership |
 
-The consolidated experiment implements this separation through explicit integration and observation interfaces. A shared Evidence Bundle and the recovery-assessment contract remain subject to joint review. This PoC does not assume that all proposed recovery semantics or evidence exporters already exist in OrbitFabric or openSVF.
+The consolidated experiment implements this separation through explicit integration and observation interfaces. A general, reusable Evidence Bundle and broader recovery-assessment contract remain open for further design and review in issues #2-#4. This PoC does not assume that all proposed recovery semantics or evidence exporters already exist in OrbitFabric or OpenSVF.
 
 ## G0: historical source-feasibility baseline
 
@@ -87,7 +89,7 @@ C is an offline projection, not an independent run or physical telemetry loss. T
 
 The [December 3 review evidence](experiments/g1/evidence/g1-cplus-ad7a0ff089f4/README.md) contains the original parsed capture, views, assessments, adapter result and binding, build identity and checksum manifests. Receipt excerpts are derived, not original admission inputs. This shared subset is for inspection, not CLI replay; replay requires a complete retained work root. Unsigned hashes do not authenticate producer custody. The [December 9 review evidence](experiments/g1/evidence/g1-cplus-db3c1d041d16/README.md) is a separate verified subset for openSVF v1.4.0.
 
-The [November 26 handoff](docs/experiments/g1-engineering-handoff-20261126.md), [baseline transition](docs/gates/g0-to-g1-baseline-transition-20261126.md) and [historical transcript](docs/experiments/g1-local-replay-observation-log-20261126.md) preserve the earlier PoC-local run. Its 10-15 s second window and passive request are not the consolidated December 3 experiment. The [G1 review PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6) and issues #2-#4 remain open.
+The [November 26 handoff](docs/experiments/g1-engineering-handoff-20261126.md), [baseline transition](docs/gates/g0-to-g1-baseline-transition-20261126.md) and [historical transcript](docs/experiments/g1-local-replay-observation-log-20261126.md) preserve the earlier PoC-local run. Its 10-15 s second window and passive request are not the consolidated December 3 experiment. The [G1 implementation and review PR #6](https://github.com/OrbitFabric/spacecraft-recovery-evidence-poc/pull/6) was merged after final maintainer review. Issues #2-#4 remain open for broader evidence-contract, observability and recovery-policy questions.
 
 ## Original proposed gate plan
 
@@ -100,7 +102,7 @@ The [November 26 handoff](docs/experiments/g1-engineering-handoff-20261126.md), 
 | **G4 · Independent review** | Challenge claims, omissions, malformed input, and reproduction steps | Reviewed negative tests and evidence |
 | **G5 · Engineering Story** | Explain the question, investigation, surprises, limits, and results | Mutually reviewed public narrative |
 
-This is the original investigation plan, not a current completion register. G0 is closed; G1 remains under review. Gate completion is evidence-based. An identified blocker can be a valid G0 finding; it is **not** proof that the later experiments work.
+This is the original investigation plan, not a current completion register. G0 source feasibility and the bounded G1 reference experiment have been reviewed for publication; the proposed general G1 Evidence Bundle and downstream gates are **not** thereby approved or completed. Gate completion remains evidence-based. An identified blocker can be a valid G0 finding; it is **not** proof that later experiments work.
 
 ## Current working threads
 
